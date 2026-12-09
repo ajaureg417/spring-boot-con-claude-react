@@ -1,0 +1,94 @@
+# Proyecto React del curso (módulo 4)
+
+Frontend React + TypeScript del curso SpringClaudeCode. Consume la API del
+backend Spring Boot `../3-spring-api` (`http://localhost:8080`) a través del
+proxy de Vite.
+
+## Backend (3-spring-api)
+
+La documentación del backend se importa aquí para tener a mano el contrato de
+la API (endpoints, DTOs, paginación, filtros, errores `ProblemDetail`,
+seguridad con JWT y CSRF):
+
+- CLAUDE.md del backend: @../3-spring-api/CLAUDE.md
+- README del backend: @../3-spring-api/README.md
+
+Antes de crear un esquema Zod, un servicio o un formulario que use la API,
+contrasta los campos, las rutas y los códigos de error con esa documentación.
+Si el contrato no coincide con lo que necesita el frontend, avisa en vez de
+adaptarlo en silencio: el cambio se hace en el backend.
+
+## Skill obligatoria
+
+Todo el trabajo de React sigue la skill **react-rules**
+(`.claude/skills/react-rules/`): estructura del proyecto, librerías, Reglas de
+React y patrones de cada capa. Antes de escribir código, consulta sus
+referencias:
+
+- `references/patterns.md` antes de crear un recurso o tocar esquemas, servicios, hooks, stores, formularios o rutas.
+- `references/rules-of-react.md` antes de escribir o revisar un `useEffect`.
+
+Si el workspace todavía no tiene `package.json`, genera el proyecto con el
+script de la skill. No armes el `package.json` a mano:
+
+```bash
+bash .claude/skills/react-rules/scripts/create_project.sh .
+```
+
+## Diseño visual: skill frontend-design
+
+Para el diseño visual de una pantalla nueva, o cuando se rediseñe una existente,
+usa también la skill **frontend-design**. Es global y está instalada en
+`~/.claude/skills/frontend-design/`, fuera de este proyecto. Ella define la
+dirección estética: tipografía, color, espaciado y jerarquía, para que la
+interfaz no parezca una plantilla genérica.
+
+Las dos skills se reparten así:
+
+- **react-rules** manda en el código: estructura de carpetas, librerías, Reglas
+  de React, HTML semántico y el layout header / nav / main / footer.
+- **frontend-design** manda en el aspecto, siempre con Tailwind CSS. Respeta la
+  estructura y las reglas de react-rules: no agregues archivos `.css` por
+  componente ni librerías de UI sin pedirlo.
+
+## Stack
+
+React ≥ 19.3.1 · TypeScript (strict) · Vite · Tailwind CSS 4 · React Router
+(`createBrowserRouter`) · TanStack Query · Zustand · Zod 4 · React Hook Form ·
+oxlint.
+
+## Comandos
+
+```bash
+npm run dev     # http://localhost:5173 (el backend debe estar en :8080)
+npm run build   # tsc -b + build de Vite
+npm run lint    # oxlint: rules-of-hooks, exhaustive-deps
+```
+
+Un cambio está terminado solo cuando `npm run build` y `npm run lint` pasan sin
+errores.
+
+## Convenciones del proyecto
+
+- Textos de la interfaz, mensajes de validación de Zod y errores, en español.
+  Identificadores de código (componentes, hooks, variables, archivos), en inglés.
+- Capas en `src/`: `pages/` orquesta, `components/` recibe props y emite
+  callbacks, `hooks/` contiene los custom hooks, `stores/` Zustand, `schemas/`
+  Zod y los tipos con `z.infer`, `services/` las llamadas a la API y `lib/` las
+  utilidades puras.
+- Datos del backend: siempre con `services/` + React Query, a través de `lib/http.ts`.
+  Nunca con `fetch` en componentes ni en effects.
+- Rutas de la API bajo `/api/...`. La autenticación usa JWT en cookies HttpOnly
+  (`access_token` y `refresh_token`) que el frontend no lee: `lib/http.ts` las
+  envía con `credentials: 'include'` y agrega el header CSRF `X-XSRF-TOKEN` con
+  el valor de la cookie `XSRF-TOKEN`. No guardes tokens ni contraseñas en
+  `localStorage`. En producción, Vercel reescribe `/api/*` al backend (mismo
+  origen, sin CORS).
+- Al modificar código existente que viola las reglas en la zona que tocas,
+  corrígelo y menciónalo en el resumen. No reescribas archivos ajenos al pedido.
+
+## La skill misma
+
+`react-rules.skill` es el paquete de la skill para instalarla en otros
+proyectos. Si cambias algo en `.claude/skills/react-rules/`, vuelve a
+empaquetarla con el skill-creator (`python -m scripts.package_skill`).
