@@ -12,12 +12,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Verificación: `npm run build && npm run lint`; casos de `userRules` con Node; listado real con sesión
   - Commit: "Agrega los datos y las reglas de usuarios"
 
-- [ ] **E-02** Listado, búsqueda y filtros
+- [x] **E-02** Listado, búsqueda y filtros
   - Depende de: E-01
   - Cubre: RF-05-01, RF-05-02
   - Archivos: `pages/UsersPage.tsx`, `components/users/{UserTable,UserFilters}.tsx`, `hooks/useUserFilters.ts`, `App.tsx`, `components/layout/Navbar.tsx`
   - Hecho cuando: se cumple CA-05-1; un `USER` no llega a la pantalla
   - Verificación: `npm run build && npm run lint`; navegador como `ADMIN` y `USER`; 375 px
+  - Nota: lo común con clientes pasó a `hooks/useListFilters.ts` y `components/ui/ListResults.tsx`; los dos listados los usan.
   - Commit: "Agrega el listado de usuarios"
 
 - [ ] **E-03** Detalle y alta
