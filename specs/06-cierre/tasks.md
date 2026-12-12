@@ -12,13 +12,14 @@ Se ejecutan **una a una** con la skill `sdd-next-task`. Definición de "hecho" e
   - Commit: "Corrige la accesibilidad de las pantallas"
   - Nota: Lighthouse da 100 en 12 pantallas. No se probó con un lector de pantalla real.
 
-- [ ] **F-02** Carga diferida de páginas
+- [x] **F-02** Carga diferida de páginas
   - Depende de: F-01
   - Cubre: RF-06-01
-  - Archivos: `src/App.tsx`
+  - Archivos: `src/App.tsx`, `vite.config.ts`, `src/pages/RouteErrorPage.tsx`
   - Hecho cuando: se cumple CA-06-2
   - Verificación: `npm run build && npm run lint`; tamaño del build antes y después; red del navegador en el login
   - Commit: "Carga cada página solo cuando se necesita"
+  - Nota: de un archivo de 557 kB a 193 kB de aplicación y 319 kB de React y el router, que van aparte para conservarse en caché. La primera descarga baja poco (de 171 a 160 kB comprimidos): casi todo son librerías.
 
 - [ ] **F-03** Configuración de Vercel
   - Depende de: F-02

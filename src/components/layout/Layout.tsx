@@ -1,4 +1,4 @@
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet, ScrollRestoration, useNavigation } from 'react-router'
 import { useFocusOnNavigation } from '../../hooks/useFocusOnNavigation.ts'
 import { FlashMessages } from '../ui/FlashMessages.tsx'
 import { Footer } from './Footer.tsx'
@@ -6,6 +6,7 @@ import { Header } from './Header.tsx'
 
 export function Layout() {
   const mainRef = useFocusOnNavigation<HTMLElement>()
+  const isLoadingPage = useNavigation().state === 'loading'
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -21,7 +22,9 @@ export function Layout() {
         ref={mainRef}
         id="contenido"
         tabIndex={-1}
-        className="w-full flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8"
+        aria-busy={isLoadingPage}
+        // Se atenúa solo si la página siguiente tarda en descargarse.
+        className={`w-full flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8 ${isLoadingPage ? 'opacity-60 transition-opacity delay-200' : ''}`}
       >
         <Outlet />
       </main>

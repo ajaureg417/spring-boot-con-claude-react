@@ -39,7 +39,7 @@ Fuentes: [`CLAUDE.md`](../CLAUDE.md), la skill
 
 Una tarea solo se marca como hecha cuando:
 
-1. `npm run build` y `npm run lint` pasan sin errores ni avisos. Única excepción, hasta la tarea F-02: el aviso de Vite por un archivo de más de 500 kB, que se resuelve ahí con la carga diferida de páginas.
+1. `npm run build` y `npm run lint` pasan sin errores ni avisos.
 2. Se cumplen su "Hecho cuando" y su "Verificación". Si toca la interfaz, se prueba en el navegador en escritorio y en 375 px, sin errores inesperados en la consola.
 3. Si una parte no se pudo verificar, se dice; no se marca como hecha.
 4. Si cambia algo que documentan `README.md` o `CLAUDE.md`, quedan actualizados en la última tarea de la fase.
