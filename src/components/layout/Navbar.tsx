@@ -1,20 +1,30 @@
 import { NavLink } from 'react-router'
+import { can, type Permission } from '../../lib/permissions.ts'
+import type { SessionUser } from '../../schemas/auth.ts'
 
 type NavItem = {
   to: string
   label: string
   end?: boolean
+  /** Sin este permiso, la página no aparece en el menú. */
+  permission?: Permission
+}
+
+type NavbarProps = {
+  user: SessionUser | null | undefined
 }
 
 // Para agregar una página al menú, agrega su entrada aquí.
 const NAV_ITEMS: NavItem[] = [{ to: '/', label: 'Inicio', end: true }]
 
 // Pestañas de un fichero: la activa tiene el color de la hoja y se une con ella.
-export function Navbar() {
+export function Navbar({ user }: NavbarProps) {
+  const items = NAV_ITEMS.filter(({ permission }) => !permission || can(user, permission))
+
   return (
     <nav aria-label="Navegación principal" className="overflow-x-auto px-4 sm:px-6">
       <ul className="flex gap-1">
-        {NAV_ITEMS.map((item) => (
+        {items.map((item) => (
           <li key={item.to}>
             <NavLink
               to={item.to}

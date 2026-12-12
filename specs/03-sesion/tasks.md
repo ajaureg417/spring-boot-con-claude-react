@@ -31,12 +31,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: todas las páginas salvo `/login` exigen sesión. El aviso de sesión vencida aparece si venció con la aplicación abierta; al abrirla de nuevo ya vencida se va al login sin aviso, porque no se puede distinguir de no haber entrado nunca.
   - Commit: "Agrega el login y las rutas protegidas"
 
-- [ ] **C-04** Usuario en el header, logout y permisos
+- [x] **C-04** Usuario en el header, logout y permisos
   - Depende de: C-03
   - Cubre: RF-03-05, RF-03-06
-  - Archivos: `components/layout/{Header,Navbar,UserMenu}.tsx`, `components/auth/RequirePermission.tsx`, `pages/ForbiddenPage.tsx`, `lib/permissions.ts`, `App.tsx`
+  - Archivos: `components/layout/{Header,Navbar,UserMenu}.tsx`, `components/auth/{RequireAuth,RequirePermission}.tsx`, `pages/ForbiddenPage.tsx`, `lib/permissions.ts`, `hooks/useAuth.ts`, `stores/useLogoutStore.ts`, `App.tsx`
   - Hecho cuando: se cumplen CA-03-3 y CA-03-4
   - Verificación: `npm run build && npm run lint`; navegador como `ADMIN` y como `USER`
+  - Nota: `/users` ya exige `USERS_MANAGE`, pero su página llega en la fase E: hasta entonces un `ADMIN` ve «Esta página no existe». Al salir a propósito no se muestra el aviso de sesión vencida ni se recuerda la página anterior.
   - Commit: "Agrega el cierre de sesión y los permisos por rol"
 
 - [ ] **C-05** Documentar la fase C

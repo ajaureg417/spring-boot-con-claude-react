@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { RequireAuth } from './components/auth/RequireAuth.tsx'
+import { RequirePermission } from './components/auth/RequirePermission.tsx'
 import { Layout } from './components/layout/Layout.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
           { index: true, element: <HomePage /> },
           // Agrega aquí las rutas nuevas, p. ej.:
           // { path: 'products', element: <ProductsPage /> },
+          {
+            element: <RequirePermission permission="USERS_MANAGE" />,
+            children: [{ path: 'users/*', element: <NotFoundPage /> }],
+          },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

@@ -23,6 +23,7 @@ Usuario: `{ id, email, role, enabled, createdAt, updatedAt }`. La spec 13 agrega
 | `lib/http.ts`, `lib/sessionLock.ts` | Detección del 401 y renovación única; bloqueo común a las pestañas |
 | `hooks/useAuth.ts` | `useCurrentUser`, `useLogin`, `useLogout` |
 | `lib/permissions.ts` | `can(user, permission)`: único lugar que traduce rol a permisos |
+| `stores/useLogoutStore.ts` | Distingue salir a propósito de que la sesión venza |
 | `lib/loginRedirect.ts` | Valida la página de destino que viaja en el `state` |
 | `components/auth/{RequireAuth,LoginForm,RequirePermission}.tsx`, `pages/{LoginPage,ForbiddenPage}.tsx` | |
 
