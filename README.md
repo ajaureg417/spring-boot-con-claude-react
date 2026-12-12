@@ -5,7 +5,7 @@ Frontend en React + TypeScript que consume la API REST del backend Spring Boot
 usuarios. Proyecto del curso de Spring Boot con Claude Code.
 
 > **Estado actual:** están listas la base, la sesión (entrar, salir, renovación y
-> permisos por rol) y la administración de clientes. Sigue la de usuarios y roles. El avance está en [`specs/README.md`](specs/README.md).
+> permisos por rol) y la administración de clientes y usuarios. Siguen los roles. El avance está en [`specs/README.md`](specs/README.md).
 
 ## Stack
 
@@ -84,6 +84,8 @@ No conocen clientes ni usuarios: reciben props y emiten callbacks.
 | `FilterSidebar` | Filtros a la izquierda, colapsables; en móvil, panel sobre el contenido |
 | `DataTable`, `Pagination` | Listado con orden por columna y paginación |
 | `Skeleton`, `EmptyState`, `ErrorState` | Estados cargando, vacío y error |
+| `ListResults` | Un listado en cada estado: cargando, error, vacío, página inexistente y tabla |
+| `DetailList` | Los datos de un registro |
 | `DetailState` | Página de un registro que está cargando, falló o no existe |
 | `RowActions` | Editar y eliminar en cada fila de una tabla |
 | `Button`, `ButtonLink`, `TextLink` | Acciones y enlaces |
@@ -153,6 +155,18 @@ Los detalles y los riesgos conocidos están en
   La API distingue tildes: «concepcion» no encuentra «Concepción».
 - **Eliminar** pide confirmación y elimina también las facturas del cliente. El backend
   conserva las filas ocultas, pero la aplicación no las puede recuperar.
+
+## Usuarios
+
+`/users`, `/users/new`, `/users/:id` y `/users/:id/edit`. Exigen el permiso `USERS_MANAGE`.
+
+- **Se buscan por email** y se filtran por rol y estado. La API no guarda el nombre.
+- **Protecciones:** nadie puede eliminarse, deshabilitarse ni quitarse el rol `ADMIN` a sí
+  mismo, ni dejar el sistema sin un administrador habilitado. La pantalla bloquea la acción
+  y dice el motivo; el backend lo vuelve a comprobar.
+- **Quitar `ADMIN`** pide confirmación: quien tenga la sesión abierta puede conservar el
+  acceso hasta 15 minutos, lo que dura su token.
+- **Cambiar tu propio email o contraseña** cierra tu sesión, con aviso previo.
 
 ## Endpoints principales del backend
 

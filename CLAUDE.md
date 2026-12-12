@@ -67,6 +67,7 @@ Antes de crear un componente, usa el que ya existe (`src/components/`):
 | Filtros de un listado | `FilterSidebar`: filtros en `filters`, tabla en `children` |
 | Listado | `DataTable` (una columna con `sortKey` se puede ordenar) y `Pagination` |
 | Cargando, vacío, error | `Skeleton`, `EmptyState`, `ErrorState` |
+| Detalle de un registro | `DetailList` con `Detail` |
 | Detalle de un registro sin datos (carga, error, no existe) | `DetailState` |
 | Eliminar un registro | `useConfirmDelete` (modal, flash y 404) y `RowActions` en la tabla |
 | Enlaces y botones que navegan | `TextLink` y `ButtonLink`; `Button` solo para acciones en la misma página |
@@ -82,13 +83,18 @@ Antes de crear un componente, usa el que ya existe (`src/components/`):
 Clientes es el modelo (`CustomersPage`); cópialo para un recurso nuevo:
 
 1. **Esquema:** `xQuerySchema` describe la URL, con un `.catch()` por campo y los `pageParamSchema` y `pageSizeParamSchema` de `schemas/page.ts`.
-2. **`useXFilters`:** lee y escribe la URL. `filters` alimenta los campos y `query` la petición (espera 300 ms al escribir). Los campos de texto usan `useDraft` y se cambian con `{ replace: true }`.
+2. **`useXFilters`:** dos líneas sobre `useListFilters`, que lee y escribe la URL. `filters` alimenta los campos y `query` la petición (espera 300 ms al escribir). Los campos de texto van en `textFilters` y se cambian con `{ replace: true }`.
 3. **`useXs(query)`:** con `keepPreviousData`; la tabla se atenúa con `isPlaceholderData`.
-4. **Página:** `FilterSidebar` con los filtros; en el contenido, cargando, error, vacío (con y sin filtros), página fuera de rango y tabla con `Pagination`.
+4. **Página:** `FilterSidebar` con los filtros y `ListResults` con la tabla: resuelve cargando, error, vacío, página fuera de rango y paginación.
 5. **Volver con los filtros:** los enlaces al detalle llevan `ListReturnState` y `readListSearch` lo lee.
 
 - **Fechas:** siempre con `lib/dates.ts`. La API las envía sin zona horaria.
 - **Tras un `PUT`** se vuelve a pedir el registro: la respuesta trae el `updatedAt` anterior.
+
+## Usuarios
+
+- **Protecciones** (uno mismo y último administrador): solo en `lib/userRules.ts`, a través de `useUserProtection()`. Repiten las del backend para explicarlas antes; si cambian allá, cambian aquí.
+- **Contraseñas:** las mutaciones que las llevan usan `gcTime: 0`, para que no queden en memoria.
 
 ## Sesión y permisos
 

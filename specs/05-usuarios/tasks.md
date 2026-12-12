@@ -47,7 +47,7 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: el caso del último administrador se comprobó en `userRules` con Node, no en pantalla: exigiría dejar sin rol al administrador real de la base local.
   - Commit: "Agrega la eliminación de usuarios con confirmación"
 
-- [ ] **E-06** Documentar la fase E
+- [x] **E-06** Documentar la fase E
   - Depende de: E-05
   - Cubre: RNF-05-02
   - Archivos: `README.md`, `CLAUDE.md`, `specs/05-usuarios/spec.md` (estado), `specs/README.md`
