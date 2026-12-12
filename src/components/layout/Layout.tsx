@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router'
+import { Outlet, ScrollRestoration } from 'react-router'
 import { FlashMessages } from '../ui/FlashMessages.tsx'
 import { Footer } from './Footer.tsx'
 import { Header } from './Header.tsx'
@@ -18,6 +18,8 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {/* Una página nueva empieza arriba; con el botón atrás se recupera la posición. */}
+      <ScrollRestoration />
     </div>
   )
 }

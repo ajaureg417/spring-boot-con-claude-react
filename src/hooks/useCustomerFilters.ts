@@ -50,7 +50,7 @@ export function useCustomerFilters() {
   const query = isTextEqual(current, settled) ? current : settled
 
   function update(changes: Changes, options?: NavigationOptions) {
-    setSearchParams((previous) => withChanges(previous, changes), options)
+    setSearchParams((previous) => withChanges(previous, changes), { ...options, preventScrollReset: true })
   }
 
   function setFilters(changes: CustomerFilters, options?: NavigationOptions) {

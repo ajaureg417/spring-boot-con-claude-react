@@ -40,12 +40,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: solo se filtra por fechas entre 1900 y 2099, porque al escribir 1990 el navegador avisa también de los años 1, 19 y 199.
   - Commit: "Agrega la búsqueda y los filtros de clientes"
 
-- [ ] **D-05** Detalle del cliente
+- [x] **D-05** Detalle del cliente
   - Depende de: D-03
   - Cubre: RF-04-07
-  - Archivos: `pages/CustomerDetailPage.tsx`, `App.tsx`
+  - Archivos: `pages/CustomerDetailPage.tsx`, `components/customers/{CustomerDetails,CustomerStatusBadge,CustomerTable}.tsx`, `lib/{listReturn,routeParams}.ts`, `components/layout/Layout.tsx`, `App.tsx`
   - Hecho cuando: muestra todos los campos; un id inexistente o inválido se explica y ofrece volver al listado con sus filtros
   - Verificación: `npm run build && npm run lint`; navegador con id válido, inexistente e inválido
+  - Nota: `Layout` incluye `ScrollRestoration`: una página nueva empieza arriba y «atrás» recupera la posición. Los filtros no mueven la página.
   - Commit: "Agrega el detalle del cliente"
 
 - [ ] **D-06** Crear y editar clientes
