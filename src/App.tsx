@@ -11,6 +11,7 @@ import { LoginPage } from './pages/LoginPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { UserCreatePage } from './pages/UserCreatePage.tsx'
 import { UserDetailPage } from './pages/UserDetailPage.tsx'
+import { UserEditPage } from './pages/UserEditPage.tsx'
 import { UsersPage } from './pages/UsersPage.tsx'
 
 // El router se crea una sola vez, a nivel de módulo (nunca dentro de un componente).
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
               { path: 'users', element: <UsersPage /> },
               { path: 'users/new', element: <UserCreatePage /> },
               { path: 'users/:id', element: <UserDetailPage /> },
+              { path: 'users/:id/edit', element: <UserEditPage /> },
               { path: 'users/*', element: <NotFoundPage /> },
             ],
           },

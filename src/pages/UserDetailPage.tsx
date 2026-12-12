@@ -1,4 +1,5 @@
 import { useLocation, useParams } from 'react-router'
+import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { Detail, DetailList } from '../components/ui/DetailList.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
 import { TextLink } from '../components/ui/TextLink.tsx'
@@ -36,6 +37,11 @@ export function UserDetailPage() {
               {user.updatedAt ? formatDateTime(user.updatedAt) : 'Nunca se editó'}
             </Detail>
           </DetailList>
+          <div className="flex flex-wrap gap-2">
+            <ButtonLink to={`/users/${user.id}/edit`} state={location.state}>
+              Editar
+            </ButtonLink>
+          </div>
         </>
       ) : (
         <>

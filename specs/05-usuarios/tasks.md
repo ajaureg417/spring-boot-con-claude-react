@@ -29,12 +29,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Verificación: `npm run build && npm run lint`; navegador en la base local; el usuario escribe la contraseña de prueba o acuerda una ficticia
   - Commit: "Agrega el detalle y el alta de usuarios"
 
-- [ ] **E-04** Editar y cambiar el rol
+- [x] **E-04** Editar y cambiar el rol
   - Depende de: E-03
   - Cubre: RF-05-05, RF-05-06, RF-05-07, RF-05-08, RF-05-10, RF-05-11
   - Archivos: `pages/UserEditPage.tsx`, `components/users/UserForm.tsx`, `App.tsx`
   - Hecho cuando: se cumplen CA-05-3, CA-05-4 y CA-05-5 para la edición
   - Verificación: `npm run build && npm run lint`; navegador con uno y con dos administradores; 409 provocado con datos viejos en otra pestaña
+  - Nota: el 409 se comprobó con una respuesta simulada. Con un usuario protegido, el rol y el estado se ven pero no son campos.
   - Commit: "Agrega la edición de usuarios y el cambio de rol"
 
 - [ ] **E-05** Eliminar usuarios
