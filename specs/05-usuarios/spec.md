@@ -4,7 +4,7 @@
 |---|---|
 | Fase | E |
 | Repo | `4-react` |
-| Estado | Pendiente |
+| Estado | En curso |
 | Depende de | Spec 04 (patrón de listado); spec 01 del backend (hecha) |
 | La necesitan | Spec 13 |
 | Constitución | [`../constitution.md`](../constitution.md) |

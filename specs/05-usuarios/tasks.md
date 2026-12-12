@@ -4,10 +4,10 @@ Se ejecutan **una a una** con la skill `sdd-next-task`. Definición de "hecho" e
 [constitución](../constitution.md#5-calidad-definición-de-hecho). Rama `feature/usuarios`.
 Rutas relativas a `src/` salvo que se indique.
 
-- [ ] **E-01** Datos de usuarios y reglas de protección
+- [x] **E-01** Datos de usuarios y reglas de protección
   - Depende de: D-08
   - Cubre: RF-05-06, RF-05-07, RNF-05-01
-  - Archivos: `schemas/user.ts`, `services/userService.ts`, `hooks/useUsers.ts`, `lib/{queryKeys,userRules}.ts`
+  - Archivos: `schemas/user.ts`, `services/userService.ts`, `hooks/useUsers.ts`, `lib/{queryKeys,userRules,listSearch}.ts`
   - Hecho cuando: existen los hooks y el conteo de administradores habilitados; `userRules` cubre uno mismo, último administrador, administrador deshabilitado y conteo desconocido
   - Verificación: `npm run build && npm run lint`; casos de `userRules` con Node; listado real con sesión
   - Commit: "Agrega los datos y las reglas de usuarios"
