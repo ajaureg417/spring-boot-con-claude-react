@@ -18,6 +18,18 @@ contrasta los campos, las rutas y los códigos de error con esa documentación.
 Si el contrato no coincide con lo que necesita el frontend, avisa en vez de
 adaptarlo en silencio: el cambio se hace en el backend.
 
+## Desarrollo orientado a especificaciones (SDD)
+
+Las funciones se especifican en `specs/` antes de escribirse y se implementan
+**una tarea a la vez** con la skill **sdd-next-task** («siguiente tarea»):
+
+- `specs/README.md`: fases, orden, avance y trazabilidad.
+- `specs/constitution.md`: reglas que toda tarea respeta, definición de "hecho" y git.
+- `specs/NN-nombre/`: `spec.md` (qué), `plan.md` (cómo) y `tasks.md` (tareas).
+
+Un cambio de alcance se escribe primero en la spec. La spec de roles toca los dos
+repos y está en `../3-spring-api/specs/13-roles/`.
+
 ## Skill obligatoria
 
 Todo el trabajo de React sigue la skill **react-rules**
