@@ -51,8 +51,11 @@ Orden permitido: `id`, `name`, `lastName`, `email`, `city`, `birthDate`, `active
 | Claves `['customers', 'list', filtros]` y `['customers', 'detail', id]` | Invalidar `['customers']` refresca todo. Tras eliminar, se quita el detalle del cache. |
 | `useDebouncedValue` de `patterns.md` | Ya está verificado. |
 | 409 con título «Recurso duplicado» va al campo email | Es la única unicidad de clientes. |
-| Las fechas `yyyy-MM-dd` no pasan por `new Date(texto)` | JavaScript las lee en UTC y en América mostraría el día anterior. |
+| Las fechas se leen y se muestran en UTC (`lib/dates.ts`) | Llegan sin zona. JavaScript lee `yyyy-MM-dd` en UTC y, al mostrarlo en hora local, en América saldría el día anterior. |
+| La página empieza en 1 en toda la aplicación y `customerService` resta 1 | Un solo lugar conoce la numeración de la API. |
+| Tras editar, el detalle se vuelve a pedir | La respuesta del `PUT` trae el `updatedAt` anterior a la edición. |
 
 ## 4. Riesgos
 
+- `createdAt` y `updatedAt` son la hora del servidor (`America/Santiago` en producción), no la de quien mira.
 - La validación de «anterior a hoy» usa la fecha del navegador y el backend la del servidor: cerca de medianoche decide el backend y su error se muestra en el campo.

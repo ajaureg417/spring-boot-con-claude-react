@@ -4,12 +4,13 @@ Se ejecutan **una a una** con la skill `sdd-next-task`. Definición de "hecho" e
 [constitución](../constitution.md#5-calidad-definición-de-hecho). Rama `feature/clientes`.
 Rutas relativas a `src/` salvo que se indique.
 
-- [ ] **D-01** Datos de clientes
+- [x] **D-01** Datos de clientes
   - Depende de: C-05
   - Cubre: RF-04-01, RNF-04-01, RNF-04-02
   - Archivos: `schemas/customer.ts`, `services/customerService.ts`, `hooks/useCustomers.ts`, `lib/{queryKeys,dates}.ts`
   - Hecho cuando: existen los cinco hooks (listar, ver, crear, editar, eliminar); la respuesta real pasa el esquema; `1990-05-20` se muestra como 20 de mayo en la zona horaria local
   - Verificación: `npm run build && npm run lint`; listado y detalle reales desde el navegador con sesión
+  - Nota: `phone`, `address`, `city` y `birthDate` pueden llegar en `null`, porque la base lo admite aunque la API los exija al guardar. Las pantallas deben mostrar esos huecos.
   - Commit: "Agrega los datos de clientes"
 
 - [ ] **D-02** Filtros, orden y página en la URL
