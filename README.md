@@ -4,9 +4,8 @@ Frontend en React + TypeScript que consume la API REST del backend Spring Boot
 (carpeta hermana `../3-spring-api`). Esa API gestiona clientes, facturas y
 usuarios. Proyecto del curso de Spring Boot con Claude Code.
 
-> **Estado actual:** están listas la base (proyecto, identidad visual, layout y piezas
-> de interfaz) y la sesión (entrar, salir, renovación y permisos por rol). Sigue la
-> administración de clientes, usuarios y roles. El avance está en [`specs/README.md`](specs/README.md).
+> **Estado actual:** están listas la base, la sesión (entrar, salir, renovación y
+> permisos por rol) y la administración de clientes. Sigue la de usuarios y roles. El avance está en [`specs/README.md`](specs/README.md).
 
 ## Stack
 
@@ -85,7 +84,10 @@ No conocen clientes ni usuarios: reciben props y emiten callbacks.
 | `FilterSidebar` | Filtros a la izquierda, colapsables; en móvil, panel sobre el contenido |
 | `DataTable`, `Pagination` | Listado con orden por columna y paginación |
 | `Skeleton`, `EmptyState`, `ErrorState` | Estados cargando, vacío y error |
-| `Button`, `Input`, `Select`, `FormField`, `Badge` | Formularios y etiquetas |
+| `DetailState` | Página de un registro que está cargando, falló o no existe |
+| `RowActions` | Editar y eliminar en cada fila de una tabla |
+| `Button`, `ButtonLink`, `TextLink` | Acciones y enlaces |
+| `Input`, `Select`, `Checkbox`, `DateRangeField`, `FormField`, `Badge` | Formularios y etiquetas |
 
 La dirección visual y sus motivos están en
 [`specs/02-base-ui/plan.md`](specs/02-base-ui/plan.md#2-dirección-visual).
@@ -136,6 +138,21 @@ backend, que responde 403.
 
 Los detalles y los riesgos conocidos están en
 [`specs/03-sesion/plan.md`](specs/03-sesion/plan.md#3-renovación-única).
+
+## Clientes
+
+| Ruta | Qué hace | Permiso |
+|---|---|---|
+| `/customers` | Listado con búsqueda, filtros, orden y paginación | `CUSTOMERS_READ` |
+| `/customers/:id` | Detalle | `CUSTOMERS_READ` |
+| `/customers/new`, `/customers/:id/edit` | Crear y editar | `CUSTOMERS_WRITE` |
+
+- **La URL guarda la búsqueda:** filtros, orden y página se pueden recargar, compartir o
+  recuperar con el botón atrás. Un valor inválido se ignora sin perder los demás.
+- **Buscar** compara el texto con nombre, apellido, email y ciudad, cada uno por separado.
+  La API distingue tildes: «concepcion» no encuentra «Concepción».
+- **Eliminar** pide confirmación y elimina también las facturas del cliente. El backend
+  conserva las filas ocultas, pero la aplicación no las puede recuperar.
 
 ## Endpoints principales del backend
 

@@ -67,12 +67,28 @@ Antes de crear un componente, usa el que ya existe (`src/components/`):
 | Filtros de un listado | `FilterSidebar`: filtros en `filters`, tabla en `children` |
 | Listado | `DataTable` (una columna con `sortKey` se puede ordenar) y `Pagination` |
 | Cargando, vacío, error | `Skeleton`, `EmptyState`, `ErrorState` |
-| Campos y etiquetas | `FormField` con `Input` o `Select`; `Badge` para estados |
-| Errores del backend en un formulario | `applyServerErrors` de `lib/formErrors.ts` |
+| Detalle de un registro sin datos (carga, error, no existe) | `DetailState` |
+| Eliminar un registro | `useConfirmDelete` (modal, flash y 404) y `RowActions` en la tabla |
+| Enlaces y botones que navegan | `TextLink` y `ButtonLink`; `Button` solo para acciones en la misma página |
+| Campos y etiquetas | `FormField` con `Input`, `Select`, `Checkbox` o `DateRangeField`; `Badge` para estados |
+| Errores del backend en un formulario | `applyServerErrors` e `isDuplicateError` (email repetido) de `lib/formErrors.ts` |
 
 - **Colores:** solo los de `@theme` en `src/index.css` (`ink`, `muted`, `petrol`, `danger`…). La paleta de Tailwind está desactivada: `bg-blue-500` no genera estilos.
 - **Botones que se bloquean con el foco puesto:** `aria-disabled` y no `disabled`, que haría perder el foco. El `onClick` debe comprobar la condición.
 - **Páginas:** `page.number` empieza en 0 en la API; `Pagination` y la URL empiezan en 1.
+
+## Patrón de listado
+
+Clientes es el modelo (`CustomersPage`); cópialo para un recurso nuevo:
+
+1. **Esquema:** `xQuerySchema` describe la URL, con un `.catch()` por campo y los `pageParamSchema` y `pageSizeParamSchema` de `schemas/page.ts`.
+2. **`useXFilters`:** lee y escribe la URL. `filters` alimenta los campos y `query` la petición (espera 300 ms al escribir). Los campos de texto usan `useDraft` y se cambian con `{ replace: true }`.
+3. **`useXs(query)`:** con `keepPreviousData`; la tabla se atenúa con `isPlaceholderData`.
+4. **Página:** `FilterSidebar` con los filtros; en el contenido, cargando, error, vacío (con y sin filtros), página fuera de rango y tabla con `Pagination`.
+5. **Volver con los filtros:** los enlaces al detalle llevan `ListReturnState` y `readListSearch` lo lee.
+
+- **Fechas:** siempre con `lib/dates.ts`. La API las envía sin zona horaria.
+- **Tras un `PUT`** se vuelve a pedir el registro: la respuesta trae el `updatedAt` anterior.
 
 ## Sesión y permisos
 

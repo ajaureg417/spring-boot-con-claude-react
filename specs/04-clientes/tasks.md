@@ -67,7 +67,7 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: `hooks/useConfirmDelete.ts` reúne el modal, los mensajes y el 404 para cualquier recurso; `RowActions` son los botones de cada fila.
   - Commit: "Agrega la eliminación de clientes con confirmación"
 
-- [ ] **D-08** Documentar la fase D
+- [x] **D-08** Documentar la fase D
   - Depende de: D-04, D-07
   - Cubre: RNF-04-03
   - Archivos: `README.md`, `CLAUDE.md`, `specs/04-clientes/spec.md` (estado), `specs/README.md`
