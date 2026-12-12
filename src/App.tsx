@@ -9,6 +9,9 @@ import { CustomersPage } from './pages/CustomersPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { RoleCreatePage } from './pages/RoleCreatePage.tsx'
+import { RoleEditPage } from './pages/RoleEditPage.tsx'
+import { RolesPage } from './pages/RolesPage.tsx'
 import { UserCreatePage } from './pages/UserCreatePage.tsx'
 import { UserDetailPage } from './pages/UserDetailPage.tsx'
 import { UserEditPage } from './pages/UserEditPage.tsx'
@@ -48,6 +51,10 @@ const router = createBrowserRouter([
               { path: 'users/:id', element: <UserDetailPage /> },
               { path: 'users/:id/edit', element: <UserEditPage /> },
               { path: 'users/*', element: <NotFoundPage /> },
+              { path: 'roles', element: <RolesPage /> },
+              { path: 'roles/new', element: <RoleCreatePage /> },
+              { path: 'roles/:id/edit', element: <RoleEditPage /> },
+              { path: 'roles/*', element: <NotFoundPage /> },
             ],
           },
           { path: '*', element: <NotFoundPage /> },
