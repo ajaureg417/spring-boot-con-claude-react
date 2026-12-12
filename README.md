@@ -4,8 +4,8 @@ Frontend en React + TypeScript que consume la API REST del backend Spring Boot
 (carpeta hermana `../3-spring-api`). Esa API gestiona clientes, facturas y
 usuarios. Proyecto del curso de Spring Boot con Claude Code.
 
-> **Estado actual:** están listas la base, la sesión (entrar, salir, renovación y
-> permisos por rol) y la administración de clientes, usuarios y roles. Falta el cierre. El avance está en [`specs/README.md`](specs/README.md).
+> **Estado actual:** están listas la sesión (entrar, salir, renovación y permisos por rol) y la
+> administración de clientes, usuarios y roles. Falta publicarlo. El avance está en [`specs/README.md`](specs/README.md).
 
 ## Stack
 
@@ -58,7 +58,7 @@ Un cambio se da por terminado solo si `npm run build` y `npm run lint` pasan sin
 ```
 src/
 ├── main.tsx              # StrictMode + QueryClientProvider + devtools
-├── App.tsx               # router: /login es pública; lo demás exige sesión y usa el Layout
+├── App.tsx               # router: /login es pública; lo demás exige sesión. Cada página se descarga al entrar
 ├── index.css             # Tailwind e identidad visual: colores, fuente y animaciones en @theme
 ├── components/
 │   ├── layout/           # Layout, Header, Navbar, Footer, FilterSidebar
@@ -89,7 +89,8 @@ No conocen clientes ni usuarios: reciben props y emiten callbacks.
 | `DetailState` | Página de un registro que está cargando, falló o no existe |
 | `RowActions` | Editar y eliminar en cada fila de una tabla |
 | `Button`, `ButtonLink`, `TextLink` | Acciones y enlaces |
-| `Input`, `Select`, `Checkbox`, `DateRangeField`, `FormField`, `Badge` | Formularios y etiquetas |
+| `Input`, `Select`, `Checkbox`, `DateRangeField`, `FormField`, `Badge` | Formularios y etiquetas. `FormField` enlaza el campo con su ayuda y su error |
+| `PageTitle`, `PageLoading` | Título de la pestaña y espera a pantalla completa |
 
 La dirección visual y sus motivos están en
 [`specs/02-base-ui/plan.md`](specs/02-base-ui/plan.md#2-dirección-visual).
@@ -178,6 +179,22 @@ Los detalles y los riesgos conocidos están en
 - **Un rol con usuarios** no se puede eliminar: antes hay que asignarles otro.
 - **Al cambiar los permisos** de un rol se cierra la sesión de sus usuarios. Los anteriores
   pueden durar hasta 15 minutos.
+
+## Publicar en Vercel
+
+[`vercel.json`](vercel.json) tiene dos reglas, en este orden: `/api/*` va al backend y lo
+demás a `index.html`, para que una dirección como `/customers/3` se pueda abrir directamente.
+Para el navegador todo tiene el mismo origen, así que las cookies funcionan sin CORS.
+
+1. **Migra la base del backend** con `specs/13-roles/migration.sql` de ese repositorio, antes de
+   desplegarlo: en producción no crea tablas y, sin ellas, no arranca.
+2. **Despliega el backend** (ver su README) y copia su URL.
+3. **Cambia la dirección** `https://reemplaza-con-tu-backend.invalid` de `vercel.json` por esa URL.
+   Es un marcador que no existe, a propósito. Comprueba que el servicio sea tuyo: por ahí pasan
+   las contraseñas.
+4. **Importa el repositorio en Vercel.** Detecta Vite solo. No definas `VITE_API_URL`.
+
+En el plan gratis de Render el servicio se duerme: la primera petición puede tardar.
 
 ## Endpoints principales del backend
 

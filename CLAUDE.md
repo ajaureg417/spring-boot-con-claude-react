@@ -71,7 +71,7 @@ Antes de crear un componente, usa el que ya existe (`src/components/`):
 | Detalle de un registro sin datos (carga, error, no existe) | `DetailState` |
 | Eliminar un registro | `useConfirmDelete` (modal, flash y 404) y `RowActions` en la tabla |
 | Enlaces y botones que navegan | `TextLink` y `ButtonLink`; `Button` solo para acciones en la misma página |
-| Campos y etiquetas | `FormField` con `Input`, `Select`, `Checkbox` o `DateRangeField`; `Badge` para estados |
+| Campos y etiquetas | `FormField` con `Input`, `Select`, `Checkbox` o `DateRangeField`; `Badge` para estados. `FormField` enlaza solo la ayuda y el error (`aria-describedby`) |
 | Errores del backend en un formulario | `applyServerErrors` e `isDuplicateError` (email repetido) de `lib/formErrors.ts` |
 
 - **Colores:** solo los de `@theme` en `src/index.css` (`ink`, `muted`, `petrol`, `danger`…). La paleta de Tailwind está desactivada: `bg-blue-500` no genera estilos.
@@ -101,7 +101,7 @@ Clientes es el modelo (`CustomersPage`); cópialo para un recurso nuevo:
 - **Usuario actual:** `useCurrentUser()` de `hooks/useAuth.ts`. La sesión es la query `['session']`: `null` es «sin sesión». No la copies a un store.
 - **Permisos:** `can(user, 'CUSTOMERS_WRITE')` de `lib/permissions.ts`. Lee los `permissions` que envía el backend; nunca compares `user.role` en un componente. `ACCESS_MANAGE` (usuarios y roles) no existe en la API: equivale a ser `ADMIN`. Un permiso nuevo nace en el backend (enum `Permission`) y se copia en `permissionSchema` y `PERMISSION_RESOURCES`.
 - **Roles:** son datos de la API, no un enum. Para elegir uno, `useRoleNames()` con `RoleOptions`.
-- **Página nueva:** en `App.tsx`, dentro de `RequireAuth`. Si pide un permiso, ponla como hija de `<RequirePermission permission="…" />`, y el mismo `permission` en su entrada de `NAV_ITEMS`.
+- **Página nueva:** en `App.tsx`, dentro de `RequireAuth` y con `lazy`. Pon su `<PageTitle>` como primer elemento. Si pide un permiso, ponla como hija de `<RequirePermission permission="…" />`, y el mismo `permission` en su entrada de `NAV_ITEMS`.
 - **Renovación:** la hace `lib/http.ts`, una sola a la vez entre peticiones y pestañas. No llames a `/api/auth/refresh` desde otro sitio ni uses `fetch` directo: el backend cierra todas las sesiones si recibe dos veces el mismo refresh token.
 - **Un 401 no se maneja en cada pantalla:** `lib/queryClient.ts` pone la sesión en `null` y `RequireAuth` lleva al login.
 

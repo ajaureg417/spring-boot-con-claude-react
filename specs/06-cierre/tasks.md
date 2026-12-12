@@ -28,12 +28,14 @@ Se ejecutan **una a una** con la skill `sdd-next-task`. Definición de "hecho" e
   - Hecho cuando: las dos reglas están en orden y con la URL confirmada por el usuario
   - Verificación: validar el archivo con su esquema; CA-06-3 se comprueba cuando el usuario despliegue, y hasta entonces se informa como no verificado
   - Commit: "Agrega la configuración de Vercel"
+  - Nota: sigue abierta. El archivo está listo y válido, pero con una dirección `.invalid` hasta que el usuario confirme la URL de su backend. `cartera-api.onrender.com`, la prevista en la spec 09, no respondió y no consta que sea de este proyecto.
 
-- [ ] **F-04** README final y cierre
+- [x] **F-04** README final y cierre
   - Depende de: F-03
   - Cubre: RNF-06-02
   - Archivos: `README.md`, `CLAUDE.md`, `specs/06-cierre/spec.md` (estado), `specs/README.md`
   - Hecho cuando: alguien nuevo puede levantar el proyecto siguiendo solo el README
   - Verificación: seguir el README en una copia limpia; `npm run build && npm run lint`
   - Commit: "Completa la documentación del frontend"
+  - Nota: se hizo sin esperar a F-03, que depende de un dato del usuario.
   - Al cerrar: preguntar al usuario si hace merge de `feature/cierre` a `main` y push
