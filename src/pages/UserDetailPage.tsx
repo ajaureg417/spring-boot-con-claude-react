@@ -1,14 +1,18 @@
-import { useLocation, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
+import { Button } from '../components/ui/Button.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { Detail, DetailList } from '../components/ui/DetailList.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
 import { TextLink } from '../components/ui/TextLink.tsx'
+import { DeleteUserDialog } from '../components/users/DeleteUserDialog.tsx'
 import { RoleBadge, UserStatusBadge } from '../components/users/UserBadges.tsx'
-import { useUser } from '../hooks/useUsers.ts'
+import { useConfirmDelete } from '../hooks/useConfirmDelete.ts'
+import { useDeleteUser, useUser, useUserProtection } from '../hooks/useUsers.ts'
 import { formatDateTime } from '../lib/dates.ts'
 import { isNotFound } from '../lib/http.ts'
 import { readListSearch } from '../lib/listReturn.ts'
 import { parseId } from '../lib/routeParams.ts'
+import type { User } from '../schemas/user.ts'
 
 export function UserDetailPage() {
   const id = parseId(useParams().id)
@@ -16,6 +20,14 @@ export function UserDetailPage() {
   const { data, error, refetch } = useUser(id)
   const user = isNotFound(error) ? undefined : data
   const listPath = { pathname: '/users', search: readListSearch(location.state) }
+
+  const navigate = useNavigate()
+  const getProtection = useUserProtection()
+  const blockedReason = user && getProtection(user)
+  const deletion = useConfirmDelete<User>(useDeleteUser(), {
+    describe: ({ email }) => `el usuario ${email}`,
+    onGone: () => void navigate(listPath, { replace: true }),
+  })
 
   return (
     <section className="max-w-3xl space-y-6">
@@ -41,7 +53,20 @@ export function UserDetailPage() {
             <ButtonLink to={`/users/${user.id}/edit`} state={location.state}>
               Editar
             </ButtonLink>
+            <Button
+              variant="danger"
+              aria-disabled={blockedReason !== undefined}
+              aria-describedby={blockedReason && 'protection-reason'}
+              onClick={() => !blockedReason && deletion.ask(user)}
+            >
+              Eliminar
+            </Button>
           </div>
+          {blockedReason && (
+            <p id="protection-reason" className="text-muted">
+              {blockedReason}
+            </p>
+          )}
         </>
       ) : (
         <>
@@ -55,6 +80,7 @@ export function UserDetailPage() {
           />
         </>
       )}
+      {deletion.item && <DeleteUserDialog user={deletion.item} {...deletion.dialogProps} />}
     </section>
   )
 }

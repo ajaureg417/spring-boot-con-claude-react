@@ -38,12 +38,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: el 409 se comprobó con una respuesta simulada. Con un usuario protegido, el rol y el estado se ven pero no son campos.
   - Commit: "Agrega la edición de usuarios y el cambio de rol"
 
-- [ ] **E-05** Eliminar usuarios
+- [x] **E-05** Eliminar usuarios
   - Depende de: E-04
   - Cubre: RF-05-06, RF-05-07, RF-05-08, RF-05-09, RF-05-10
   - Archivos: `pages/{UsersPage,UserDetailPage}.tsx`, `components/users/UserTable.tsx`
   - Hecho cuando: se cumplen CA-05-5 y CA-05-6
   - Verificación: `npm run build && npm run lint`; navegador con usuarios de prueba creados para eso
+  - Nota: el caso del último administrador se comprobó en `userRules` con Node, no en pantalla: exigiría dejar sin rol al administrador real de la base local.
   - Commit: "Agrega la eliminación de usuarios con confirmación"
 
 - [ ] **E-06** Documentar la fase E

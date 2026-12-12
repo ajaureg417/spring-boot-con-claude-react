@@ -1,13 +1,17 @@
+import { useRef } from 'react'
 import { useLocation } from 'react-router'
 import { FilterSidebar } from '../components/layout/FilterSidebar.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { ListResults } from '../components/ui/ListResults.tsx'
+import { DeleteUserDialog } from '../components/users/DeleteUserDialog.tsx'
 import { UserFilters } from '../components/users/UserFilters.tsx'
 import { UserTable } from '../components/users/UserTable.tsx'
 import { useCurrentUser } from '../hooks/useAuth.ts'
+import { useConfirmDelete } from '../hooks/useConfirmDelete.ts'
 import { useUserFilters } from '../hooks/useUserFilters.ts'
-import { useUsers } from '../hooks/useUsers.ts'
+import { useDeleteUser, useUserProtection, useUsers } from '../hooks/useUsers.ts'
 import type { ListReturnState } from '../lib/listReturn.ts'
+import type { User } from '../schemas/user.ts'
 
 const LABELS = {
   loadError: 'No se pudieron cargar los usuarios',
@@ -21,11 +25,20 @@ export function UsersPage() {
   const { filters, query, activeCount, setFilters, clearFilters, setSort, setPage, setSize, getPageSearch } =
     useUserFilters()
   const { data, error, isPlaceholderData, refetch } = useUsers(query)
+  const getProtection = useUserProtection()
+
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const deletion = useConfirmDelete<User>(useDeleteUser(), {
+    describe: ({ email }) => `el usuario ${email}`,
+    onGone: () => headingRef.current?.focus(),
+  })
 
   return (
     <section className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl">Usuarios</h1>
+        <h1 ref={headingRef} tabIndex={-1} className="text-3xl outline-none">
+          Usuarios
+        </h1>
         <ButtonLink to="/users/new" state={listState}>
           Nuevo usuario
         </ButtonLink>
@@ -55,10 +68,13 @@ export function UsersPage() {
               sort={query.sort}
               onSortChange={setSort}
               isUpdating={isPlaceholderData}
+              getProtection={getProtection}
+              onDelete={deletion.ask}
             />
           )}
         </ListResults>
       </FilterSidebar>
+      {deletion.item && <DeleteUserDialog user={deletion.item} {...deletion.dialogProps} />}
     </section>
   )
 }
