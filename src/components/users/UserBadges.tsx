@@ -1,7 +1,6 @@
-import type { Role } from '../../schemas/auth.ts'
 import { Badge } from '../ui/Badge.tsx'
 
-export function RoleBadge({ role }: { role: Role }) {
+export function RoleBadge({ role }: { role: string }) {
   return <Badge tone={role === 'ADMIN' ? 'accent' : 'neutral'}>{role}</Badge>
 }
 

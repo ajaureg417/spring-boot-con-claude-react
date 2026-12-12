@@ -7,7 +7,9 @@ export type Role = z.infer<typeof roleSchema>
 export const sessionUserSchema = z.object({
   id: z.number().int(),
   email: z.string(),
-  role: roleSchema,
+  role: z.string(),
+  /** Lo que concede su rol. Como texto: un permiso nuevo del backend no debe impedir entrar. */
+  permissions: z.array(z.string()),
 })
 export type SessionUser = z.infer<typeof sessionUserSchema>
 

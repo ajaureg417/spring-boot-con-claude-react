@@ -6,7 +6,7 @@ import { pageParamSchema, pageSchema, pageSizeParamSchema } from './page.ts'
 export const userSchema = z.object({
   id: z.number().int(),
   email: z.string(),
-  role: roleSchema,
+  role: z.string(),
   enabled: z.boolean(),
   createdAt: z.iso.datetime({ local: true }),
   updatedAt: z.iso.datetime({ local: true }).nullable(),
@@ -62,7 +62,7 @@ export const userCreateSchema = z.object({
     .max(150, 'El email no puede superar los 150 caracteres')
     .pipe(z.email('El email no tiene un formato válido')),
   password: passwordSchema,
-  role: roleSchema,
+  role: z.string().min(1, 'Elige un rol'),
   enabled: z.boolean(),
 })
 

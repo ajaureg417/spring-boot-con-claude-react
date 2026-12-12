@@ -18,7 +18,7 @@ type NavbarProps = {
 const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/customers', label: 'Clientes', permission: 'CUSTOMERS_READ' },
-  { to: '/users', label: 'Usuarios', permission: 'USERS_MANAGE' },
+  { to: '/users', label: 'Usuarios', permission: 'ACCESS_MANAGE' },
 ]
 
 // Pestañas de un fichero: la activa tiene el color de la hoja y se une con ella.

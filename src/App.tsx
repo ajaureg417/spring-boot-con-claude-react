@@ -41,7 +41,7 @@ const router = createBrowserRouter([
             ],
           },
           {
-            element: <RequirePermission permission="USERS_MANAGE" />,
+            element: <RequirePermission permission="ACCESS_MANAGE" />,
             children: [
               { path: 'users', element: <UsersPage /> },
               { path: 'users/new', element: <UserCreatePage /> },

@@ -18,4 +18,9 @@ export const queryKeys = {
     detail: (id: number | undefined) => ['users', 'detail', id] as const,
     activeAdminCount: ['users', 'activeAdminCount'] as const,
   },
+  roles: {
+    all: ['roles'] as const,
+    list: ['roles', 'list'] as const,
+    detail: (id: number | undefined) => ['roles', 'detail', id] as const,
+  },
 } as const
