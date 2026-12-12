@@ -33,7 +33,8 @@ function readCookie(name: string): string | undefined {
 async function readBody(response: Response): Promise<unknown> {
   if (response.status === 204) return null
   const contentType = response.headers.get('Content-Type') ?? ''
-  return contentType.includes('application/json') ? response.json() : response.text()
+  // Cubre application/json y application/problem+json (los ProblemDetail de Spring).
+  return /[/+]json\b/i.test(contentType) ? response.json() : response.text()
 }
 
 function errorMessage(body: unknown, response: Response): string {
