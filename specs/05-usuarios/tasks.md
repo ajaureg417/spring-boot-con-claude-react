@@ -21,7 +21,7 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: lo común con clientes pasó a `hooks/useListFilters.ts` y `components/ui/ListResults.tsx`; los dos listados los usan.
   - Commit: "Agrega el listado de usuarios"
 
-- [ ] **E-03** Detalle y alta
+- [x] **E-03** Detalle y alta
   - Depende de: E-02
   - Cubre: RF-05-03, RF-05-04, RF-05-10, RNF-05-01
   - Archivos: `pages/{UserDetailPage,UserCreatePage}.tsx`, `components/users/UserForm.tsx`, `App.tsx`

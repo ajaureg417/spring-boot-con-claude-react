@@ -1,6 +1,9 @@
+import { useLocation } from 'react-router'
 import { formatShortDate } from '../../lib/dates.ts'
+import type { ListReturnState } from '../../lib/listReturn.ts'
 import type { User } from '../../schemas/user.ts'
 import { DataTable, type Column, type Sort } from '../ui/DataTable.tsx'
+import { TextLink } from '../ui/TextLink.tsx'
 import { RoleBadge, UserStatusBadge } from './UserBadges.tsx'
 
 type UserTableProps = {
@@ -12,14 +15,18 @@ type UserTableProps = {
 }
 
 export function UserTable({ users, currentEmail, sort, onSortChange, isUpdating }: UserTableProps) {
+  const listState: ListReturnState = { listSearch: useLocation().search }
+
   const columns: Column<User>[] = [
     {
       key: 'email',
       header: 'Email',
       sortKey: 'email',
-      render: ({ email }) => (
+      render: ({ id, email }) => (
         <>
-          {email}
+          <TextLink to={`/users/${id}`} state={listState}>
+            {email}
+          </TextLink>
           {email === currentEmail && <span className="text-muted"> (tú)</span>}
         </>
       ),
