@@ -14,9 +14,9 @@ Rutas relativas a `src/`.
 | Flash (vista) | `components/ui/FlashMessages.tsx`, `FlashMessage.tsx` | Un componente por mensaje, con su temporizador |
 | Modal | `components/ui/ConfirmDialog.tsx` | `{ title, children, confirmLabel, isPending, error, onConfirm, onCancel }`; se monta solo cuando hay algo que confirmar |
 | Sidebar | `components/layout/FilterSidebar.tsx`, `FilterDrawer.tsx`, `stores/useSidebarStore.ts` | `{ filters, activeCount, onClear, children }`; `children` es el contenido que queda a la derecha |
-| Tabla | `components/ui/DataTable.tsx` | `{ columns, rows, getRowKey, sort, onSortChange, caption }` |
+| Tabla | `components/ui/DataTable.tsx` | `{ columns, rows, getRowKey, sort, onSortChange, caption, isUpdating }`; una columna con `sortKey` se puede ordenar |
 | Paginación | `components/ui/Pagination.tsx` | `{ page, onPageChange, onSizeChange }` con `PageInfo` |
-| Otras | `components/ui/{Select,Badge,EmptyState,Skeleton}.tsx` | |
+| Otras | `components/ui/{Select,Badge,EmptyState,ErrorState,Skeleton}.tsx` | |
 
 ## 2. Dirección visual
 

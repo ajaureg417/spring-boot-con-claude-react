@@ -49,12 +49,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: `FilterSidebar` envuelve el contenido: recibe los filtros en `filters` y la tabla en `children`, para que el botón y el ancho de la tabla se resuelvan en un solo lugar. El panel de móvil se usa por debajo de 768 px.
   - Commit: "Agrega el sidebar de filtros colapsable"
 
-- [ ] **B-06** Tabla, paginación y estados
+- [x] **B-06** Tabla, paginación y estados
   - Depende de: B-02
   - Cubre: RF-02-08, RNF-02-02
-  - Archivos: `components/ui/{DataTable,Pagination,Select,Badge,EmptyState,Skeleton}.tsx`
+  - Archivos: `components/ui/{DataTable,Pagination,Select,Badge,EmptyState,ErrorState,Skeleton}.tsx`
   - Hecho cuando: se cumple CA-02-6 con datos de ejemplo temporales que no quedan en el commit
   - Verificación: `npm run build && npm run lint`; navegador con 0, 1 y 20 registros
+  - Nota: se agregó `ErrorState`, porque un error se anuncia distinto y ofrece reintentar. «Anterior» y «Siguiente» usan `aria-disabled` para no perder el foco al llegar al límite.
   - Commit: "Agrega la tabla, la paginación y sus estados"
 
 - [ ] **B-07** Documentar la fase B
