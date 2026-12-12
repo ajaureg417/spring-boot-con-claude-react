@@ -31,12 +31,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: los errores se muestran encima de los éxitos, porque cada tipo tiene su propia región para lectores de pantalla. Se emiten con `showFlash(tipo, texto)`.
   - Commit: "Agrega los mensajes flash"
 
-- [ ] **B-04** Modal de confirmación
+- [x] **B-04** Modal de confirmación
   - Depende de: B-02
   - Cubre: RF-02-06, RNF-02-02
-  - Archivos: `components/ui/ConfirmDialog.tsx`
+  - Archivos: `components/ui/{ConfirmDialog,Button}.tsx`
   - Hecho cuando: se cumple CA-02-4 completo
   - Verificación: `npm run build && npm run lint`; navegador solo con teclado, acción lenta y acción fallida
+  - Nota: durante la espera los botones usan `aria-disabled`, no `disabled`, para no perder el foco. Si la acción quita de la página el botón que abrió el modal (la fila eliminada), la pantalla decide adónde va el foco (D-07).
   - Commit: "Agrega el modal de confirmación"
 
 - [ ] **B-05** Sidebar de filtros colapsable
