@@ -13,12 +13,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: entrar o salir borra del cache los datos del usuario anterior. Las peticiones rechazadas (4xx) ya no se reintentan. Los casos con sesión se probaron con respuestas simuladas; la sesión real se comprueba en C-03.
   - Commit: "Agrega los datos de la sesión"
 
-- [ ] **C-02** Renovación única del token
+- [x] **C-02** Renovación única del token
   - Depende de: C-01
   - Cubre: RF-03-03
-  - Archivos: `lib/http.ts`, `lib/sessionRefresh.ts`
+  - Archivos: `lib/http.ts`, `lib/sessionLock.ts`, `services/authService.ts`
   - Hecho cuando: cinco peticiones simultáneas con 401 producen un solo `/refresh`; el login fallido no renueva; una petición se repite como máximo una vez
   - Verificación: `npm run build && npm run lint`; servidor simulado que rechaza un refresh token reutilizado, con peticiones en paralelo
+  - Nota: si `/refresh` falla por la red o con un 5xx, se muestra ese error y la sesión no se da por terminada. Probado también con dos pestañas contra el servidor simulado; con el backend real se repite en C-03.
   - Commit: "Renueva la sesión una sola vez entre peticiones y pestañas"
 
 - [ ] **C-03** Login y rutas protegidas

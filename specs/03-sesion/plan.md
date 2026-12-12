@@ -20,7 +20,7 @@ Usuario: `{ id, email, role, enabled, createdAt, updatedAt }`. La spec 13 agrega
 |---|---|
 | `schemas/auth.ts` | `loginSchema`, `sessionUserSchema` |
 | `services/authService.ts` | `login`, `logout`, `getCurrentUser` (devuelve `null` ante un 401) |
-| `lib/http.ts`, `lib/sessionRefresh.ts` | Detección del 401 y renovación única |
+| `lib/http.ts`, `lib/sessionLock.ts` | Detección del 401 y renovación única; bloqueo común a las pestañas |
 | `hooks/useAuth.ts` | `useCurrentUser`, `useLogin`, `useLogout` |
 | `lib/permissions.ts` | `can(user, permission)`: único lugar que traduce rol a permisos |
 | `components/auth/{RequireAuth,RequirePermission}.tsx`, `pages/{LoginPage,ForbiddenPage}.tsx` | |
@@ -29,7 +29,7 @@ Usuario: `{ id, email, role, enabled, createdAt, updatedAt }`. La spec 13 agrega
 
 1. Una petición recibe 401. Si era login, refresh o logout, se devuelve el error.
 2. Si en esta pestaña ya hay una renovación en curso, se espera esa misma promesa.
-3. Si no, se pide `navigator.locks.request('session-refresh')`, que es común a todas las pestañas.
+3. Si no, se pide `navigator.locks.request('session')`, que es común a todas las pestañas.
 4. Dentro del bloqueo se llama a `/api/auth/me`. Si responde 200, otra pestaña ya renovó y no hace falta hacerlo. Si responde 401, se llama a `/refresh`.
 5. Se repite la petición original **una vez**. Si vuelve a dar 401, es el error final.
 
@@ -48,5 +48,6 @@ El logout usa el mismo bloqueo, para no cruzarse con una renovación.
 ## 5. Riesgos
 
 - `navigator.locks` solo existe en HTTPS o `localhost`. Sin él se usa solo la promesa de la pestaña.
+- Si la página se cierra o recarga justo durante una renovación y la respuesta se pierde, el siguiente intento usa el token viejo y el backend cierra las sesiones. `keepalive` reduce el riesgo; eliminarlo exigiría un margen de gracia en el backend.
 - Con `JWT_COOKIE_SECURE=true`, Safari no guarda las cookies en `http://localhost`. En local debe ser `false`.
 - Cambiar el rol de alguien no afecta su access token vigente: puede tardar hasta 15 minutos.

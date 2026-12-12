@@ -1,9 +1,16 @@
 import type { z } from 'zod'
 import { API_URL } from './config.ts'
+import { withSessionLock } from './sessionLock.ts'
 
 // Nombres que usa Spring Security con CookieCsrfTokenRepository.
 const CSRF_COOKIE = 'XSRF-TOKEN'
 const CSRF_HEADER = 'X-XSRF-TOKEN'
+
+const CURRENT_USER_PATH = '/api/auth/me'
+const REFRESH_PATH = '/api/auth/refresh'
+
+// Un 401 de estas rutas es su respuesta final: no se intenta renovar la sesión.
+const WITHOUT_RENEWAL = ['/api/auth/login', '/api/auth/logout', REFRESH_PATH]
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 
@@ -11,6 +18,7 @@ type RequestOptions = {
   method?: HttpMethod
   body?: unknown
   signal?: AbortSignal
+  keepalive?: boolean
 }
 
 export class HttpError extends Error {
@@ -47,7 +55,7 @@ function errorMessage(body: unknown, response: Response): string {
   return `Error ${response.status}: ${response.statusText || 'la petición falló'}`
 }
 
-async function send(path: string, { method = 'GET', body, signal }: RequestOptions = {}): Promise<unknown> {
+async function request(path: string, { method = 'GET', body, signal, keepalive }: RequestOptions = {}): Promise<unknown> {
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   if (method !== 'GET') {
@@ -61,11 +69,54 @@ async function send(path: string, { method = 'GET', body, signal }: RequestOptio
     body: body === undefined ? undefined : JSON.stringify(body),
     credentials: 'include', // envía y recibe las cookies de sesión
     signal,
+    keepalive,
   })
 
   const data = await readBody(response)
   if (!response.ok) throw new HttpError(response.status, errorMessage(data, response), data)
   return data
+}
+
+const isUnauthorized = (error: unknown) => error instanceof HttpError && error.status === 401
+
+// true si la petición salió bien y false si dio 401. Otro fallo (red, 5xx) se lanza: no
+// significa que la sesión haya terminado.
+async function succeeds(path: string, options?: RequestOptions): Promise<boolean> {
+  try {
+    await request(path, options)
+    return true
+  } catch (error) {
+    if (isUnauthorized(error)) return false
+    throw error
+  }
+}
+
+let renewal: Promise<boolean> | null = null
+
+// Renueva el access token vencido. Todas las peticiones de la pestaña esperan la misma
+// renovación, y el bloqueo hace esperar a las demás pestañas.
+function renewSession(): Promise<boolean> {
+  renewal ??= withSessionLock(
+    async () =>
+      // Si /me responde, otra pestaña ya renovó mientras se esperaba el bloqueo.
+      (await succeeds(CURRENT_USER_PATH)) ||
+      // keepalive: si se recarga la página, el navegador termina la petición y guarda las cookies.
+      succeeds(REFRESH_PATH, { method: 'POST', keepalive: true }),
+  ).finally(() => {
+    renewal = null
+  })
+  return renewal
+}
+
+// El access token dura 15 minutos: ante un 401 se renueva la sesión y se repite la petición una vez.
+async function send(path: string, options?: RequestOptions): Promise<unknown> {
+  try {
+    return await request(path, options)
+  } catch (error) {
+    if (!isUnauthorized(error) || WITHOUT_RENEWAL.includes(path)) throw error
+    if (!(await renewSession())) throw error
+    return request(path, options)
+  }
 }
 
 // Cada respuesta se valida con su esquema Zod: si la API cambia, el error
