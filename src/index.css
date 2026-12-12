@@ -1,1 +1,45 @@
-@import 'tailwindcss';
+/* Solo se buscan clases en src/: sin esto, Tailwind también leería specs/ y .claude/. */
+@import 'tailwindcss' source('./');
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* Identidad visual: los motivos están en specs/02-base-ui/plan.md */
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Sin la paleta de Tailwind: solo existen los colores de la aplicación. */
+  --color-*: initial;
+  --color-ink: #16233a;
+  --color-ink-soft: #2a3a55;
+  --color-muted: #526074;
+  --color-canvas: #f3f6f7;
+  --color-surface: #ffffff;
+  --color-line: #d5dde1;
+  --color-line-strong: #748390;
+  --color-petrol: #0f5c6e;
+  --color-petrol-dark: #0b4755;
+  --color-petrol-soft: #e1eef1;
+  --color-danger: #b3261e;
+  --color-danger-dark: #8f1d16;
+  --color-danger-soft: #fbe9e7;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e3f2ea;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-semibold font-stretch-expanded text-balance;
+  }
+
+  table {
+    @apply tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-petrol;
+  }
+}

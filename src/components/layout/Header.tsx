@@ -4,13 +4,13 @@ import { Navbar } from './Navbar.tsx'
 
 export function Header() {
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-        <Link to="/" className="text-xl font-bold text-indigo-600">
+    <header className="bg-ink text-surface">
+      <div className="px-4 pt-4 pb-3 sm:px-6">
+        <Link to="/" className="rounded-sm text-xl font-bold font-stretch-expanded outline-surface">
           {APP_NAME}
         </Link>
-        <Navbar />
       </div>
+      <Navbar />
     </header>
   )
 }

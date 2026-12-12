@@ -1,12 +1,9 @@
-import { APP_NAME } from '../lib/config.ts'
-
 export function HomePage() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-bold">{APP_NAME}</h1>
-      <p className="text-slate-600">
-        Proyecto React + TypeScript con Vite, Tailwind CSS, React Router, TanStack Query, Zustand, Zod y
-        React Hook Form.
+    <section className="max-w-2xl space-y-3">
+      <h1 className="text-3xl">Clientes y usuarios en un solo registro</h1>
+      <p className="text-lg text-muted">
+        Desde aquí vas a buscar, agregar y mantener al día los datos de tus clientes y las cuentas de tu equipo.
       </p>
     </section>
   )

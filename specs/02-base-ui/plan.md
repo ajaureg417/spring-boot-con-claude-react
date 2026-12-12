@@ -20,17 +20,41 @@ Rutas relativas a `src/`.
 
 ## 2. Dirección visual
 
-Herramienta de trabajo tranquila y densa: la tabla es la protagonista. Punto de partida,
-que B-02 revisa con la skill `frontend-design` y con capturas:
+**Tema:** un registro de personas. **Nombre:** «Padrón» (`APP_NAME` en `lib/config.ts` y `<title>` en `index.html`),
+provisional hasta que el usuario lo confirme.
+
+**Idea:** la navegación son las pestañas de un fichero. La activa tiene el color de la hoja
+y se une con ella; las demás quedan en el header oscuro. Es el único gesto llamativo: el
+resto es sobrio para que la tabla sea la protagonista.
+
+```
+┌ header (tinta) ─────────────────────────────┐
+│ Padrón                              usuario │
+│ ┌────────┐                                  │
+├─┤ Inicio ├─ Clientes ── Usuarios ───────────┤
+│ hoja (canvas), a todo el ancho              │
+│ [filtros] │ tabla                           │
+└ footer ─────────────────────────────────────┘
+```
 
 | Token | Valor | Uso |
 |---|---|---|
-| `ink` | `#16233A` | Texto y header |
-| `petrol` | `#0F5C6E` | Acciones y foco |
-| `canvas` | `#F3F6F7` | Fondo |
-| `line` | `#D5DDE1` | Divisiones |
-| `danger` | `#B3261E` | Solo eliminar y errores |
-| `success` | `#1F7A4D` | Confirmaciones |
+| `ink` / `ink-soft` | `#16233A` / `#2A3A55` | Texto y header / pestaña al pasar el cursor |
+| `muted` | `#526074` | Texto secundario |
+| `canvas` / `surface` | `#F3F6F7` / `#FFFFFF` | Hoja / campos y tabla |
+| `line` / `line-strong` | `#D5DDE1` / `#748390` | Divisiones / borde de campos |
+| `petrol` / `-dark` / `-soft` | `#0F5C6E` / `#0B4755` / `#E1EEF1` | Acciones y foco |
+| `danger` / `-dark` / `-soft` | `#B3261E` / `#8F1D16` / `#FBE9E7` | Solo eliminar y errores |
+| `success` / `-soft` | `#1F7A4D` / `#E3F2EA` | Confirmaciones |
+
+La paleta de Tailwind se desactiva (`--color-*: initial`): usar un color fuera de esta
+tabla no genera estilos, así que se nota al instante.
+
+**Tipografía:** Archivo, una sola familia. Su eje de ancho distingue títulos (expandidos)
+de datos (ancho normal, cifras tabulares).
+
+**Dependencia nueva:** `@fontsource-variable/archivo` (licencia OFL). Sirve la fuente desde
+la propia aplicación, sin pedirla a un tercero en cada visita.
 
 ## 3. Decisiones
 

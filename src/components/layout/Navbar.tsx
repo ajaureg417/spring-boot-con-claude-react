@@ -9,18 +9,19 @@ type NavItem = {
 // Para agregar una página al menú, agrega su entrada aquí.
 const NAV_ITEMS: NavItem[] = [{ to: '/', label: 'Inicio', end: true }]
 
+// Pestañas de un fichero: la activa tiene el color de la hoja y se une con ella.
 export function Navbar() {
   return (
-    <nav aria-label="Navegación principal">
-      <ul className="flex flex-wrap gap-2">
+    <nav aria-label="Navegación principal" className="overflow-x-auto px-4 sm:px-6">
+      <ul className="flex gap-1">
         {NAV_ITEMS.map((item) => (
           <li key={item.to}>
             <NavLink
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'
+                `block rounded-t-lg px-4 py-2.5 font-medium whitespace-nowrap -outline-offset-4 ${
+                  isActive ? 'bg-canvas text-ink' : 'text-line outline-surface hover:bg-ink-soft hover:text-surface'
                 }`
               }
             >

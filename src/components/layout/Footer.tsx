@@ -5,9 +5,9 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <p className="mx-auto max-w-5xl px-4 py-4 text-center text-sm text-slate-500">
-        © {CURRENT_YEAR} {APP_NAME}
+    <footer className="border-t border-line px-4 py-4 text-sm text-muted sm:px-6">
+      <p>
+        {APP_NAME}, {CURRENT_YEAR}
       </p>
     </footer>
   )

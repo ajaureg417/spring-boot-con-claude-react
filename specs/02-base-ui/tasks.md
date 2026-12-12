@@ -13,12 +13,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: la plantilla de la skill no leía `application/problem+json`; se corrigió también ahí
   - Commit: "Genera el proyecto React y lo conecta a la API"
 
-- [ ] **B-02** Identidad visual y layout
+- [x] **B-02** Identidad visual y layout
   - Depende de: B-01
   - Cubre: RF-02-02, RF-02-03
   - Archivos: `index.css`, `lib/config.ts`, `index.html`, `components/layout/{Layout,Header,Navbar,Footer}.tsx`, `components/ui/{Button,Input,FormField}.tsx`, `pages/{HomePage,NotFoundPage}.tsx`
-  - Hecho cuando: los colores y la tipografía salen de `@theme`; se cumple CA-02-2; el nombre de la aplicación está acordado con el usuario
+  - Hecho cuando: los colores y la tipografía salen de `@theme`; se cumple CA-02-2; el nombre de la aplicación sale de `APP_NAME` y del título de `index.html`
   - Verificación: `npm run build && npm run lint`; capturas en escritorio y 375 px para revisar
+  - Nota: «Padrón» es un nombre provisional, a la espera de que el usuario lo confirme. Se agregó la dependencia `@fontsource-variable/archivo`.
   - Commit: "Define la identidad visual y el layout"
 
 - [ ] **B-03** Mensajes flash

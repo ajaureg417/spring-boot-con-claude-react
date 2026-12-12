@@ -2,11 +2,11 @@ import { Link } from 'react-router'
 
 export function NotFoundPage() {
   return (
-    <section className="space-y-4 text-center">
-      <h1 className="text-3xl font-bold">Página no encontrada</h1>
-      <p className="text-slate-600">La dirección que buscas no existe.</p>
-      <Link to="/" className="font-medium text-indigo-600 hover:underline">
-        Volver al inicio
+    <section className="max-w-2xl space-y-3">
+      <h1 className="text-3xl">Esta página no existe</h1>
+      <p className="text-lg text-muted">Revisa la dirección o vuelve al inicio.</p>
+      <Link to="/" className="inline-block font-medium text-petrol underline underline-offset-4 hover:text-petrol-dark">
+        Ir al inicio
       </Link>
     </section>
   )
