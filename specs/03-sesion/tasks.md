@@ -4,12 +4,13 @@ Se ejecutan **una a una** con la skill `sdd-next-task`. Definición de "hecho" e
 [constitución](../constitution.md#5-calidad-definición-de-hecho). Rama `feature/sesion`.
 Rutas relativas a `src/` salvo que se indique.
 
-- [ ] **C-01** Datos de la sesión
+- [x] **C-01** Datos de la sesión
   - Depende de: B-07
   - Cubre: RF-03-01, RNF-03-01
   - Archivos: `schemas/auth.ts`, `services/authService.ts`, `hooks/useAuth.ts`, `lib/{queryKeys,queryClient}.ts`
   - Hecho cuando: `useCurrentUser` da `null` sin sesión y el usuario con sesión; un 401 final en cualquier query o mutación deja la sesión en `null`
   - Verificación: `npm run build && npm run lint`; navegador sin sesión contra el backend
+  - Nota: entrar o salir borra del cache los datos del usuario anterior. Las peticiones rechazadas (4xx) ya no se reintentan. Los casos con sesión se probaron con respuestas simuladas; la sesión real se comprueba en C-03.
   - Commit: "Agrega los datos de la sesión"
 
 - [ ] **C-02** Renovación única del token

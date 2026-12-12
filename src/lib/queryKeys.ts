@@ -5,4 +5,6 @@
 //   all: ['products'] as const,
 //   detail: (id: number | undefined) => ['products', id] as const,
 // },
-export const queryKeys = {} as const
+export const queryKeys = {
+  session: ['session'] as const,
+} as const
