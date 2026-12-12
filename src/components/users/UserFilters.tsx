@@ -1,16 +1,17 @@
 import { useId } from 'react'
-import { roleSchema } from '../../schemas/auth.ts'
 import type { UserFilters as Filters } from '../../schemas/user.ts'
 import { FormField } from '../ui/FormField.tsx'
 import { Input } from '../ui/Input.tsx'
 import { Select } from '../ui/Select.tsx'
+import { RoleOptions } from './RoleOptions.tsx'
 
 type UserFiltersProps = {
+  roleNames: string[]
   filters: Filters
   onChange: (changes: Filters, options?: { replace?: boolean }) => void
 }
 
-export function UserFilters({ filters, onChange }: UserFiltersProps) {
+export function UserFilters({ roleNames, filters, onChange }: UserFiltersProps) {
   const id = useId()
   const { search, role, enabled } = filters
 
@@ -31,12 +32,10 @@ export function UserFilters({ filters, onChange }: UserFiltersProps) {
         <Select
           id={`${id}-role`}
           value={role ?? ''}
-          onChange={({ target }) => onChange({ role: roleSchema.safeParse(target.value).data })}
+          onChange={({ target }) => onChange({ role: target.value || undefined })}
         >
           <option value="">Todos</option>
-          {roleSchema.options.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
+          <RoleOptions names={roleNames} current={role} />
         </Select>
       </FormField>
 

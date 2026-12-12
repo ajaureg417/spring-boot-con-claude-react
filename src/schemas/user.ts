@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { roleSchema } from './auth.ts'
 import { pageParamSchema, pageSchema, pageSizeParamSchema } from './page.ts'
 
 // Lo que devuelve la API: nunca incluye la contraseña.
@@ -24,7 +23,7 @@ const userSortSchema = z.object({
 export const userQuerySchema = z.object({
   /** La API busca solo en el email. */
   search: z.string().optional(),
-  role: roleSchema.optional().catch(undefined),
+  role: z.string().min(1).optional().catch(undefined),
   enabled: z
     .enum(['true', 'false'])
     .transform((value) => value === 'true')

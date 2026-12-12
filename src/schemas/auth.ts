@@ -1,8 +1,5 @@
 import { z } from 'zod'
 
-export const roleSchema = z.enum(['USER', 'ADMIN'])
-export type Role = z.infer<typeof roleSchema>
-
 // Lo que devuelven login, refresh y /me. La API nunca envía la contraseña ni los tokens.
 export const sessionUserSchema = z.object({
   id: z.number().int(),

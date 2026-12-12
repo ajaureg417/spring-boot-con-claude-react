@@ -2,7 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import type { To } from 'react-router'
 import { applyServerErrors, isDuplicateError } from '../../lib/formErrors.ts'
-import { roleSchema } from '../../schemas/auth.ts'
 import {
   toUserFormValues,
   userCreateSchema,
@@ -16,9 +15,11 @@ import { Checkbox } from '../ui/Checkbox.tsx'
 import { FormField } from '../ui/FormField.tsx'
 import { Input } from '../ui/Input.tsx'
 import { Select } from '../ui/Select.tsx'
+import { RoleOptions } from './RoleOptions.tsx'
 import { RoleBadge, UserStatusBadge } from './UserBadges.tsx'
 
 type UserFormProps = {
+  roleNames: string[]
   /** El usuario que se edita. Sin él, es un alta y la contraseña es obligatoria. */
   user?: User
   /** Por qué no se le puede cambiar el rol ni el estado (ver lib/userRules.ts). */
@@ -34,6 +35,7 @@ const EMPTY_VALUES: UserFormValues = { email: '', password: '', role: 'USER', en
 const FIELDS = ['email', 'password', 'role', 'enabled'] as const
 
 export function UserForm({
+  roleNames,
   user,
   protectionReason,
   isPending,
@@ -105,9 +107,7 @@ export function UserForm({
         <>
           <FormField label="Rol" htmlFor="role" error={errors.role?.message}>
             <Select id="role" {...register('role')}>
-              {roleSchema.options.map((role) => (
-                <option key={role}>{role}</option>
-              ))}
+              <RoleOptions names={roleNames} current={user?.role ?? EMPTY_VALUES.role} />
             </Select>
           </FormField>
           <Checkbox {...register('enabled')}>Puede iniciar sesión</Checkbox>

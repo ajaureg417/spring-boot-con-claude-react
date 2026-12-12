@@ -10,6 +10,12 @@ export function useRoles() {
   })
 }
 
+/** Solo los nombres, para elegir uno. Vacío mientras cargan. */
+export function useRoleNames(): string[] {
+  const { data } = useRoles()
+  return data?.map(({ name }) => name) ?? []
+}
+
 export function useRole(id: number | undefined) {
   return useQuery({
     queryKey: queryKeys.roles.detail(id),

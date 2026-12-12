@@ -5,6 +5,7 @@ import { ConfirmDialog } from '../components/ui/ConfirmDialog.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
 import { UserForm } from '../components/users/UserForm.tsx'
 import { useCurrentUser, useLogout } from '../hooks/useAuth.ts'
+import { useRoleNames } from '../hooks/useRoles.ts'
 import { useUpdateUser, useUser, useUserProtection } from '../hooks/useUsers.ts'
 import { isNotFound } from '../lib/http.ts'
 import { parseId } from '../lib/routeParams.ts'
@@ -26,6 +27,7 @@ export function UserEditPage() {
   const user = isNotFound(error) ? undefined : data
   const getProtection = useUserProtection()
   const updateUser = useUpdateUser()
+  const roleNames = useRoleNames()
   const logout = useLogout()
   const showFlash = useFlashStore((state) => state.showFlash)
   const [toConfirm, setToConfirm] = useState<Submission | null>(null)
@@ -73,6 +75,7 @@ export function UserEditPage() {
         <UserForm
           key={user.id}
           user={user}
+          roleNames={roleNames}
           protectionReason={getProtection(user)}
           isPending={updateUser.isPending || logout.isPending}
           submitLabel="Guardar cambios"
@@ -100,7 +103,7 @@ export function UserEditPage() {
           {endsOwnSession(toConfirm) ? (
             <p>Cambiaste tu email o tu contraseña. Al guardar, tendrás que volver a entrar con los datos nuevos.</p>
           ) : (
-            <p>Dejará de administrar clientes y usuarios. Si tiene la sesión abierta, puede conservar el acceso hasta 15 minutos.</p>
+            <p>Dejará de administrar usuarios y roles. Si tiene la sesión abierta, puede conservar el acceso hasta 15 minutos.</p>
           )}
         </ConfirmDialog>
       )}

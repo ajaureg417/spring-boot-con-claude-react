@@ -8,6 +8,7 @@ import { UserFilters } from '../components/users/UserFilters.tsx'
 import { UserTable } from '../components/users/UserTable.tsx'
 import { useCurrentUser } from '../hooks/useAuth.ts'
 import { useConfirmDelete } from '../hooks/useConfirmDelete.ts'
+import { useRoleNames } from '../hooks/useRoles.ts'
 import { useUserFilters } from '../hooks/useUserFilters.ts'
 import { useDeleteUser, useUserProtection, useUsers } from '../hooks/useUsers.ts'
 import type { ListReturnState } from '../lib/listReturn.ts'
@@ -26,6 +27,7 @@ export function UsersPage() {
     useUserFilters()
   const { data, error, isPlaceholderData, refetch } = useUsers(query)
   const getProtection = useUserProtection()
+  const roleNames = useRoleNames()
 
   const headingRef = useRef<HTMLHeadingElement>(null)
   const deletion = useConfirmDelete<User>(useDeleteUser(), {
@@ -44,7 +46,7 @@ export function UsersPage() {
         </ButtonLink>
       </div>
       <FilterSidebar
-        filters={<UserFilters filters={filters} onChange={setFilters} />}
+        filters={<UserFilters roleNames={roleNames} filters={filters} onChange={setFilters} />}
         activeCount={activeCount}
         onClear={clearFilters}
       >
