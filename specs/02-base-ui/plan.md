@@ -20,8 +20,7 @@ Rutas relativas a `src/`.
 
 ## 2. Dirección visual
 
-**Tema:** un registro de personas. **Nombre:** «Padrón» (`APP_NAME` en `lib/config.ts` y `<title>` en `index.html`),
-provisional hasta que el usuario lo confirme.
+**Tema:** un registro de personas. **Nombre:** «Padrón» (`APP_NAME` en `lib/config.ts` y `<title>` en `index.html`).
 
 **Idea:** la navegación son las pestañas de un fichero. La activa tiene el color de la hoja
 y se une con ella; las demás quedan en el header oscuro. Es el único gesto llamativo: el

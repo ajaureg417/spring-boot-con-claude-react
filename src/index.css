@@ -23,6 +23,15 @@
   --color-danger-soft: #fbe9e7;
   --color-success: #1f7a4d;
   --color-success-soft: #e3f2ea;
+
+  --animate-flash-in: flash-in 200ms ease-out;
+
+  @keyframes flash-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
 }
 
 @layer base {

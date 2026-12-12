@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { FlashMessages } from '../ui/FlashMessages.tsx'
 import { Footer } from './Footer.tsx'
 import { Header } from './Header.tsx'
 
@@ -11,6 +12,7 @@ export function Layout() {
       >
         Saltar al contenido
       </a>
+      <FlashMessages />
       <Header />
       <main id="contenido" tabIndex={-1} className="w-full flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8">
         <Outlet />

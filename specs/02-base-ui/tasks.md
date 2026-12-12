@@ -19,15 +19,16 @@ Rutas relativas a `src/` salvo que se indique.
   - Archivos: `index.css`, `lib/config.ts`, `index.html`, `components/layout/{Layout,Header,Navbar,Footer}.tsx`, `components/ui/{Button,Input,FormField}.tsx`, `pages/{HomePage,NotFoundPage}.tsx`
   - Hecho cuando: los colores y la tipografía salen de `@theme`; se cumple CA-02-2; el nombre de la aplicación sale de `APP_NAME` y del título de `index.html`
   - Verificación: `npm run build && npm run lint`; capturas en escritorio y 375 px para revisar
-  - Nota: «Padrón» es un nombre provisional, a la espera de que el usuario lo confirme. Se agregó la dependencia `@fontsource-variable/archivo`.
+  - Nota: «Padrón» es el nombre confirmado por el usuario. Se agregó la dependencia `@fontsource-variable/archivo`.
   - Commit: "Define la identidad visual y el layout"
 
-- [ ] **B-03** Mensajes flash
+- [x] **B-03** Mensajes flash
   - Depende de: B-02
   - Cubre: RF-02-04, RF-02-05, RNF-02-01
-  - Archivos: `stores/useFlashStore.ts`, `components/ui/{FlashMessages,FlashMessage}.tsx`, `components/layout/Layout.tsx`
+  - Archivos: `stores/useFlashStore.ts`, `components/ui/{FlashMessages,FlashMessage}.tsx`, `components/layout/Layout.tsx`, `index.css`
   - Hecho cuando: se cumple CA-02-3 completo
   - Verificación: `npm run build && npm run lint`; navegador: medir la duración, pausa, X, varios a la vez y navegación
+  - Nota: los errores se muestran encima de los éxitos, porque cada tipo tiene su propia región para lectores de pantalla. Se emiten con `showFlash(tipo, texto)`.
   - Commit: "Agrega los mensajes flash"
 
 - [ ] **B-04** Modal de confirmación
