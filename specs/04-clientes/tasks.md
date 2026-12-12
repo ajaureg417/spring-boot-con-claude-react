@@ -22,12 +22,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: los campos de texto usan `filters` y la consulta usa `query`, que ya trae la espera de 300 ms. Un campo de texto llama a `setFilters` con `{ replace: true }`.
   - Commit: "Agrega los filtros de clientes en la URL"
 
-- [ ] **D-03** Listado con orden y paginación
+- [x] **D-03** Listado con orden y paginación
   - Depende de: D-02
   - Cubre: RF-04-02
-  - Archivos: `pages/CustomersPage.tsx`, `components/customers/CustomerTable.tsx`, `App.tsx`, `components/layout/Navbar.tsx`
+  - Archivos: `pages/CustomersPage.tsx`, `components/customers/CustomerTable.tsx`, `App.tsx`, `components/layout/Navbar.tsx`, `hooks/useCustomerFilters.ts`, `lib/{dates,http}.ts`
   - Hecho cuando: se cumplen CA-04-1 y CA-04-3
   - Verificación: `npm run build && npm run lint`; navegador con recarga, botón atrás y backend detenido
+  - Nota: `http.ts` explica los 502, 503 y 504, que responde el proxy cuando el backend está detenido. El teléfono y la dirección se ven en el detalle, no en la tabla.
   - Commit: "Agrega el listado de clientes"
 
 - [ ] **D-04** Búsqueda y filtros en el sidebar

@@ -20,7 +20,7 @@ En orden de ejecución:
 |---|---|---|---|---|
 | B | [02 Base e interfaz](02-base-ui/spec.md) ([tareas](02-base-ui/tasks.md)) | `4-react` | 7 / 7 | Hecha |
 | C | [03 Sesión](03-sesion/spec.md) ([tareas](03-sesion/tasks.md)) | `4-react` | 5 / 5 | Hecha |
-| D | [04 Clientes](04-clientes/spec.md) ([tareas](04-clientes/tasks.md)) | `4-react` | 2 / 8 | En curso |
+| D | [04 Clientes](04-clientes/spec.md) ([tareas](04-clientes/tasks.md)) | `4-react` | 3 / 8 | En curso |
 | E | [05 Usuarios](05-usuarios/spec.md) ([tareas](05-usuarios/tasks.md)) | `4-react` | 0 / 6 | Pendiente |
 | M | [13 Roles](../../3-spring-api/specs/13-roles/spec.md) ([tareas](../../3-spring-api/specs/13-roles/tasks.md)) | ambos | 0 / 9 | Pendiente |
 | F | [06 Cierre](06-cierre/spec.md) ([tareas](06-cierre/tasks.md)) | `4-react` | 0 / 4 | Pendiente |

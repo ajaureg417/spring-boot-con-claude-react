@@ -51,6 +51,10 @@ function errorMessage(body: unknown, response: Response): string {
     if (typeof message === 'string') return message
     if (typeof detail === 'string') return detail
   }
+  // Lo responde el proxy (Vite, Vercel o Render) cuando el backend está detenido o arrancando.
+  if ([502, 503, 504].includes(response.status)) {
+    return 'El servidor no está disponible en este momento. Espera un poco e inténtalo de nuevo.'
+  }
   if (typeof body === 'string' && body.length > 0 && body.length < 200) return body
   return `Error ${response.status}: ${response.statusText || 'la petición falló'}`
 }

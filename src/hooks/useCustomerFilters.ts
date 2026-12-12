@@ -5,6 +5,8 @@ import { PAGE_SIZES } from '../schemas/page.ts'
 import { useDebouncedValue } from './useDebouncedValue.ts'
 import { useDraft } from './useDraft.ts'
 
+type Changes = Record<string, string | number | boolean | undefined>
+
 type NavigationOptions = {
   /** Cambia la URL sin sumar un paso al botón atrás. */
   replace?: boolean
@@ -21,6 +23,18 @@ const NO_FILTERS: Record<keyof CustomerFilters, undefined> = {
 }
 const FILTER_NAMES = Object.keys(NO_FILTERS) as (keyof CustomerFilters)[]
 
+// Un valor vacío se quita de la URL. Todo cambio vuelve a la página 1, salvo el de página.
+function withChanges(params: URLSearchParams, changes: Changes): URLSearchParams {
+  const next = new URLSearchParams(params)
+  for (const [name, value] of Object.entries({ page: undefined, ...changes })) {
+    if (value === undefined || value === '') next.delete(name)
+    else next.set(name, String(value))
+  }
+  return next
+}
+
+const pageChange = (page: number): Changes => ({ page: page === 1 ? undefined : page })
+
 const isTextEqual = (a: CustomerQuery, b: CustomerQuery) => a.search === b.search && a.city === b.city
 
 /** Filtros, orden y página del listado de clientes. La URL es su único origen. */
@@ -35,16 +49,8 @@ export function useCustomerFilters() {
   const settled = useDebouncedValue(current)
   const query = isTextEqual(current, settled) ? current : settled
 
-  // Un valor vacío se quita de la URL. Todo cambio vuelve a la página 1, salvo el de página.
-  function update(changes: Record<string, string | number | boolean | undefined>, options?: NavigationOptions) {
-    setSearchParams((previous) => {
-      const next = new URLSearchParams(previous)
-      for (const [name, value] of Object.entries({ page: undefined, ...changes })) {
-        if (value === undefined || value === '') next.delete(name)
-        else next.set(name, String(value))
-      }
-      return next
-    }, options)
+  function update(changes: Changes, options?: NavigationOptions) {
+    setSearchParams((previous) => withChanges(previous, changes), options)
   }
 
   function setFilters(changes: CustomerFilters, options?: NavigationOptions) {
@@ -63,8 +69,9 @@ export function useCustomerFilters() {
     clearFilters: () => update(NO_FILTERS),
     setSort: ({ key, direction }: { key: string; direction: 'asc' | 'desc' }) =>
       update({ sort: `${key},${direction}` }),
-    setPage: (page: number, options?: NavigationOptions) =>
-      update({ page: page === 1 ? undefined : page }, options),
+    setPage: (page: number) => update(pageChange(page)),
+    /** La URL de otra página con los mismos filtros, para <Navigate>. */
+    getPageSearch: (page: number) => `?${withChanges(searchParams, pageChange(page))}`,
     setSize: (size: number) => update({ size: size === PAGE_SIZES[0] ? undefined : size }),
   }
 }
