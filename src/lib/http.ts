@@ -91,6 +91,8 @@ async function request(path: string, { method = 'GET', body, signal, keepalive }
   return data
 }
 
+export const isNotFound = (error: unknown) => error instanceof HttpError && error.status === 404
+
 const isUnauthorized = (error: unknown) => error instanceof HttpError && error.status === 401
 
 // true si la petición salió bien y false si dio 401. Otro fallo (red, 5xx) se lanza: no

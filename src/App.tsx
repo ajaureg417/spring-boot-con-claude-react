@@ -2,7 +2,9 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import { RequireAuth } from './components/auth/RequireAuth.tsx'
 import { RequirePermission } from './components/auth/RequirePermission.tsx'
 import { Layout } from './components/layout/Layout.tsx'
+import { CustomerCreatePage } from './pages/CustomerCreatePage.tsx'
 import { CustomerDetailPage } from './pages/CustomerDetailPage.tsx'
+import { CustomerEditPage } from './pages/CustomerEditPage.tsx'
 import { CustomersPage } from './pages/CustomersPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
@@ -25,6 +27,13 @@ const router = createBrowserRouter([
             children: [
               { path: 'customers', element: <CustomersPage /> },
               { path: 'customers/:id', element: <CustomerDetailPage /> },
+            ],
+          },
+          {
+            element: <RequirePermission permission="CUSTOMERS_WRITE" />,
+            children: [
+              { path: 'customers/new', element: <CustomerCreatePage /> },
+              { path: 'customers/:id/edit', element: <CustomerEditPage /> },
             ],
           },
           {

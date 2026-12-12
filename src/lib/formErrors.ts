@@ -23,11 +23,19 @@ export function applyServerErrors<T extends FieldValues>(
   if (!problem.success) return false
 
   const entries = Object.entries(problem.data.errors)
-  let allMapped = entries.length > 0
+  let mappedCount = 0
   for (const [name, message] of entries) {
     const field = fields.find((candidate) => candidate === name)
-    if (field) setError(field, { type: 'server', message })
-    else allMapped = false
+    if (!field) continue
+    setError(field, { type: 'server', message }, { shouldFocus: mappedCount === 0 })
+    mappedCount++
   }
-  return allMapped
+  return mappedCount > 0 && mappedCount === entries.length
+}
+
+const duplicateProblemSchema = z.object({ title: z.literal('Recurso duplicado') })
+
+/** El backend rechazó un valor que debe ser único (409). Los demás 409 son reglas de negocio. */
+export function isDuplicateError(error: unknown): boolean {
+  return error instanceof HttpError && error.status === 409 && duplicateProblemSchema.safeParse(error.body).success
 }

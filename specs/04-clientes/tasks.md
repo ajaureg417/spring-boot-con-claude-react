@@ -49,12 +49,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: `Layout` incluye `ScrollRestoration`: una página nueva empieza arriba y «atrás» recupera la posición. Los filtros no mueven la página.
   - Commit: "Agrega el detalle del cliente"
 
-- [ ] **D-06** Crear y editar clientes
+- [x] **D-06** Crear y editar clientes
   - Depende de: D-05
   - Cubre: RF-04-08, RF-04-09, RF-04-11, RF-04-12
   - Archivos: `components/customers/CustomerForm.tsx`, `pages/{CustomerCreatePage,CustomerEditPage}.tsx`, `App.tsx`
   - Hecho cuando: se cumplen CA-04-4 y CA-04-6 para alta y edición
   - Verificación: `npm run build && npm run lint`; navegador con alta, edición, email repetido y error del backend, en la base local
+  - Nota: piezas nuevas en `components/ui/`: `ButtonLink`, `TextLink`, `Checkbox` y `DetailState`. `lib/formErrors.ts` suma `isDuplicateError`. Al guardar se va al detalle del cliente. Los permisos de CA-04-6 se comprueban con un `USER` en la D-07.
   - Commit: "Agrega el alta y la edición de clientes"
 
 - [ ] **D-07** Eliminar clientes

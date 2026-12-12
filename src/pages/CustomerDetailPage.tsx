@@ -1,48 +1,58 @@
-import { Link, useLocation, useParams } from 'react-router'
+import { useLocation, useParams } from 'react-router'
 import { CustomerDetails } from '../components/customers/CustomerDetails.tsx'
 import { CustomerStatusBadge } from '../components/customers/CustomerStatusBadge.tsx'
-import { EmptyState } from '../components/ui/EmptyState.tsx'
-import { ErrorState } from '../components/ui/ErrorState.tsx'
-import { Skeleton } from '../components/ui/Skeleton.tsx'
+import { ButtonLink } from '../components/ui/ButtonLink.tsx'
+import { DetailState } from '../components/ui/DetailState.tsx'
+import { TextLink } from '../components/ui/TextLink.tsx'
+import { useCurrentUser } from '../hooks/useAuth.ts'
 import { useCustomer } from '../hooks/useCustomers.ts'
-import { HttpError } from '../lib/http.ts'
+import { isNotFound } from '../lib/http.ts'
 import { readListSearch } from '../lib/listReturn.ts'
+import { can } from '../lib/permissions.ts'
 import { parseId } from '../lib/routeParams.ts'
 
 export function CustomerDetailPage() {
   const id = parseId(useParams().id)
   const location = useLocation()
-  const { data: customer, error, refetch } = useCustomer(id)
-  const isMissing = id === undefined || (error instanceof HttpError && error.status === 404)
-
-  function renderCustomer() {
-    if (isMissing) {
-      return <EmptyState title="Este cliente no existe">Puede que lo hayan eliminado o que la dirección esté mal.</EmptyState>
-    }
-    if (customer) return <CustomerDetails customer={customer} />
-    if (error) {
-      return (
-        <ErrorState title="No se pudo cargar el cliente" message={error.message} onRetry={() => void refetch()} />
-      )
-    }
-    return <Skeleton rows={7} />
-  }
+  const { data: user } = useCurrentUser()
+  const { data, error, refetch } = useCustomer(id)
+  // Si al actualizar resulta que ya no existe, no se siguen mostrando sus datos.
+  const customer = isNotFound(error) ? undefined : data
 
   return (
     <section className="max-w-3xl space-y-6">
-      <Link
-        to={{ pathname: '/customers', search: readListSearch(location.state) }}
-        className="inline-block font-medium text-petrol underline underline-offset-4 hover:text-petrol-dark"
-      >
+      <TextLink to={{ pathname: '/customers', search: readListSearch(location.state) }} className="inline-block">
         Volver a clientes
-      </Link>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="min-w-0 text-3xl break-words">
-          {customer && !isMissing ? `${customer.name} ${customer.lastName}` : 'Cliente'}
-        </h1>
-        {customer && !isMissing && <CustomerStatusBadge active={customer.active} />}
-      </div>
-      {renderCustomer()}
+      </TextLink>
+      {customer ? (
+        <>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h1 className="min-w-0 text-3xl break-words">
+              {customer.name} {customer.lastName}
+            </h1>
+            <CustomerStatusBadge active={customer.active} />
+          </div>
+          <CustomerDetails customer={customer} />
+          {can(user, 'CUSTOMERS_WRITE') && (
+            <div className="flex flex-wrap gap-2">
+              <ButtonLink to={`/customers/${customer.id}/edit`} state={location.state}>
+                Editar
+              </ButtonLink>
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          <h1 className="text-3xl">Cliente</h1>
+          <DetailState
+            id={id}
+            error={error}
+            missingTitle="Este cliente no existe"
+            errorTitle="No se pudo cargar el cliente"
+            onRetry={() => void refetch()}
+          />
+        </>
+      )}
     </section>
   )
 }

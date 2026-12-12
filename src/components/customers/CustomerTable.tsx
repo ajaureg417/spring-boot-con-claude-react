@@ -1,8 +1,9 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { formatShortDate } from '../../lib/dates.ts'
 import type { ListReturnState } from '../../lib/listReturn.ts'
 import type { Customer } from '../../schemas/customer.ts'
 import { DataTable, type Column, type Sort } from '../ui/DataTable.tsx'
+import { TextLink } from '../ui/TextLink.tsx'
 import { CustomerStatusBadge } from './CustomerStatusBadge.tsx'
 
 type CustomerTableProps = {
@@ -54,13 +55,9 @@ function NameLink({ customer }: { customer: Customer }) {
   const state: ListReturnState = { listSearch: search }
 
   return (
-    <Link
-      to={`/customers/${customer.id}`}
-      state={state}
-      className="font-medium text-petrol underline underline-offset-4 hover:text-petrol-dark"
-    >
+    <TextLink to={`/customers/${customer.id}`} state={state}>
       {customer.name}
       <span className="sr-only"> {customer.lastName}</span>
-    </Link>
+    </TextLink>
   )
 }

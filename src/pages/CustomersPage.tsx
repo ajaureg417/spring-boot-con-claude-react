@@ -1,17 +1,23 @@
-import { Navigate } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 import { CustomerFilters } from '../components/customers/CustomerFilters.tsx'
 import { CustomerTable } from '../components/customers/CustomerTable.tsx'
 import { FilterSidebar } from '../components/layout/FilterSidebar.tsx'
 import { Button } from '../components/ui/Button.tsx'
+import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { EmptyState } from '../components/ui/EmptyState.tsx'
 import { ErrorState } from '../components/ui/ErrorState.tsx'
 import { Pagination } from '../components/ui/Pagination.tsx'
 import { Skeleton } from '../components/ui/Skeleton.tsx'
+import { useCurrentUser } from '../hooks/useAuth.ts'
 import { useCustomerFilters } from '../hooks/useCustomerFilters.ts'
 import { useCustomers } from '../hooks/useCustomers.ts'
+import type { ListReturnState } from '../lib/listReturn.ts'
+import { can } from '../lib/permissions.ts'
 import { hasInvertedRange } from '../schemas/customer.ts'
 
 export function CustomersPage() {
+  const listState: ListReturnState = { listSearch: useLocation().search }
+  const { data: user } = useCurrentUser()
   const { filters, query, activeCount, setFilters, clearFilters, setSort, setPage, setSize, getPageSearch } =
     useCustomerFilters()
   const { data, error, isPending, isPlaceholderData, refetch } = useCustomers(query)
@@ -80,7 +86,14 @@ export function CustomersPage() {
 
   return (
     <section className="space-y-6">
-      <h1 className="text-3xl">Clientes</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl">Clientes</h1>
+        {can(user, 'CUSTOMERS_WRITE') && (
+          <ButtonLink to="/customers/new" state={listState}>
+            Nuevo cliente
+          </ButtonLink>
+        )}
+      </div>
       <FilterSidebar
         filters={<CustomerFilters filters={filters} onChange={setFilters} />}
         activeCount={activeCount}
