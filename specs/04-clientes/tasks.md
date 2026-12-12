@@ -13,12 +13,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: `phone`, `address`, `city` y `birthDate` pueden llegar en `null`, porque la base lo admite aunque la API los exija al guardar. Las pantallas deben mostrar esos huecos.
   - Commit: "Agrega los datos de clientes"
 
-- [ ] **D-02** Filtros, orden y página en la URL
+- [x] **D-02** Filtros, orden y página en la URL
   - Depende de: D-01
   - Cubre: RF-04-05
-  - Archivos: `hooks/{useCustomerFilters,useDebouncedValue}.ts`, `schemas/customer.ts`
+  - Archivos: `hooks/{useCustomerFilters,useDebouncedValue,useDraft}.ts`, `schemas/{customer,page}.ts`, `components/ui/Pagination.tsx`
   - Hecho cuando: los valores inválidos se ignoran uno por uno; cambiar un filtro vuelve a la página 1; los valores por defecto no ensucian la URL
   - Verificación: `npm run build && npm run lint`; casos de URL válidos e inválidos
+  - Nota: los campos de texto usan `filters` y la consulta usa `query`, que ya trae la espera de 300 ms. Un campo de texto llama a `setFilters` con `{ replace: true }`.
   - Commit: "Agrega los filtros de clientes en la URL"
 
 - [ ] **D-03** Listado con orden y paginación

@@ -37,7 +37,7 @@ Orden permitido: `id`, `name`, `lastName`, `email`, `city`, `birthDate`, `active
 | `/customers/:id` | `CustomerDetailPage` | leer |
 | `/customers/:id/edit` | `CustomerEditPage` | escribir |
 
-`schemas/customer.ts`, `services/customerService.ts`, `hooks/{useCustomers,useCustomerFilters,useDebouncedValue}.ts`,
+`schemas/customer.ts`, `services/customerService.ts`, `hooks/{useCustomers,useCustomerFilters,useDebouncedValue,useDraft}.ts`,
 `components/customers/{CustomerTable,CustomerFilters,CustomerForm}.tsx`, `lib/dates.ts`.
 
 ## 3. Decisiones
@@ -46,7 +46,8 @@ Orden permitido: `id`, `name`, `lastName`, `email`, `city`, `birthDate`, `active
 |---|---|
 | La URL es la única fuente de los filtros | No hay estado duplicado ni effects que sincronicen. |
 | El buscador escribe en la URL con `replace` y la consulta usa el valor con espera de 300 ms | El botón atrás no recorre cada letra y la API no recibe una petición por tecla. |
-| Cada parámetro se valida por separado con `safeParse` | Uno inválido no borra los demás. |
+| Cada parámetro se valida por separado con su propio `.catch()` de Zod | Uno inválido no borra los demás. |
+| Los campos de texto escriben en un borrador (`useDraft`) además de en la URL | React Router aplica la URL un instante después de la tecla; sin el borrador, el cursor salta al final. |
 | `placeholderData: keepPreviousData` | La tabla no parpadea al cambiar de página. |
 | Claves `['customers', 'list', filtros]` y `['customers', 'detail', id]` | Invalidar `['customers']` refresca todo. Tras eliminar, se quita el detalle del cache. |
 | `useDebouncedValue` de `patterns.md` | Ya está verificado. |

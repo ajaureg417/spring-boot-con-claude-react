@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { todayIso } from '../lib/dates.ts'
-import { pageSchema } from './page.ts'
+import { pageParamSchema, pageSchema, pageSizeParamSchema } from './page.ts'
 
 // Lo que devuelve la API. Los campos que la base admite vacíos son nullable: los exige el
 // formulario, pero un registro antiguo sin ellos no debe impedir ver el listado.
@@ -34,21 +34,37 @@ export const customerSortFieldSchema = z.enum([
   'updatedAt',
 ])
 
-// Lo que se pide al listado. Un filtro ausente no filtra; los rangos incluyen ambos extremos.
+const customerSortSchema = z.object({ key: customerSortFieldSchema, direction: z.enum(['asc', 'desc']) })
+
+// Filtros, orden y página tal como viajan en la URL del listado. Cada campo tiene su propio
+// catch: un valor inválido se ignora sin perder los demás. Los rangos incluyen ambos extremos.
 export const customerQuerySchema = z.object({
   search: z.string().optional(),
-  active: z.boolean().optional(),
+  active: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional()
+    .catch(undefined),
   city: z.string().optional(),
-  birthFrom: z.iso.date().optional(),
-  birthTo: z.iso.date().optional(),
-  createdFrom: z.iso.date().optional(),
-  createdTo: z.iso.date().optional(),
-  /** Empieza en 1, como en la URL y en Pagination. */
-  page: z.number().int().min(1),
-  size: z.number().int().min(1).max(100),
-  sort: z.object({ key: customerSortFieldSchema, direction: z.enum(['asc', 'desc']) }).optional(),
+  birthFrom: z.iso.date().optional().catch(undefined),
+  birthTo: z.iso.date().optional().catch(undefined),
+  createdFrom: z.iso.date().optional().catch(undefined),
+  createdTo: z.iso.date().optional().catch(undefined),
+  page: pageParamSchema,
+  size: pageSizeParamSchema,
+  /** 'campo,asc' o 'campo,desc', igual que en la API. */
+  sort: z
+    .string()
+    .transform((value) => {
+      const [key, direction] = value.split(',')
+      return { key, direction }
+    })
+    .pipe(customerSortSchema)
+    .optional()
+    .catch(undefined),
 })
 export type CustomerQuery = z.infer<typeof customerQuerySchema>
+export type CustomerFilters = Omit<CustomerQuery, 'page' | 'size' | 'sort'>
 
 const requiredText = (max: number, required: string, tooLong: string) =>
   z.string().trim().min(1, required).max(max, tooLong)

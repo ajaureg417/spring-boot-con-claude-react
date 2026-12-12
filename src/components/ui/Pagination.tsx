@@ -1,9 +1,7 @@
 import { useId } from 'react'
-import type { PageInfo } from '../../schemas/page.ts'
+import { PAGE_SIZES, type PageInfo } from '../../schemas/page.ts'
 import { Button } from './Button.tsx'
 import { Select } from './Select.tsx'
-
-const PAGE_SIZES = [10, 20, 50]
 
 type PaginationProps = {
   page: PageInfo

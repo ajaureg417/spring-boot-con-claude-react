@@ -15,7 +15,8 @@ function toSearchParams({ page, size, sort, ...filters }: CustomerQuery): URLSea
   const params = new URLSearchParams({ page: String(page - 1), size: String(size) })
   if (sort) params.set('sort', `${sort.key},${sort.direction}`)
   for (const [name, value] of Object.entries(filters)) {
-    if (value !== undefined && value !== '') params.set(name, String(value))
+    const text = String(value ?? '').trim()
+    if (text) params.set(name, text)
   }
   return params
 }
