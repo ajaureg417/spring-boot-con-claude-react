@@ -18,7 +18,7 @@ En orden de ejecución:
 
 | Fase | Spec | Repo | Avance | Estado |
 |---|---|---|---|---|
-| B | [02 Base e interfaz](02-base-ui/spec.md) ([tareas](02-base-ui/tasks.md)) | `4-react` | 4 / 7 | En curso |
+| B | [02 Base e interfaz](02-base-ui/spec.md) ([tareas](02-base-ui/tasks.md)) | `4-react` | 5 / 7 | En curso |
 | C | [03 Sesión](03-sesion/spec.md) ([tareas](03-sesion/tasks.md)) | `4-react` | 0 / 5 | Pendiente |
 | D | [04 Clientes](04-clientes/spec.md) ([tareas](04-clientes/tasks.md)) | `4-react` | 0 / 8 | Pendiente |
 | E | [05 Usuarios](05-usuarios/spec.md) ([tareas](05-usuarios/tasks.md)) | `4-react` | 0 / 6 | Pendiente |

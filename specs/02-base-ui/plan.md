@@ -10,10 +10,10 @@ Rutas relativas a `src/`.
 | Cliente HTTP | `lib/http.ts` | `http.get/post/put/patch/delete`, `HttpError { status, message, body }` |
 | Página de Spring | `schemas/page.ts` | `pageSchema(item)` → `{ content, page }` |
 | Errores de formulario | `lib/formErrors.ts` | `applyServerErrors(error, setError, fields)` → `true` si todos quedaron en un campo |
-| Flash | `stores/useFlashStore.ts` | `{ messages, show(type, text), dismiss(id) }` |
+| Flash | `stores/useFlashStore.ts` | `{ messages, showFlash(type, text), dismissFlash(id) }` |
 | Flash (vista) | `components/ui/FlashMessages.tsx`, `FlashMessage.tsx` | Un componente por mensaje, con su temporizador |
 | Modal | `components/ui/ConfirmDialog.tsx` | `{ title, children, confirmLabel, isPending, error, onConfirm, onCancel }`; se monta solo cuando hay algo que confirmar |
-| Sidebar | `components/layout/FilterSidebar.tsx`, `stores/useSidebarStore.ts` | `{ activeCount, onClear, children }` |
+| Sidebar | `components/layout/FilterSidebar.tsx`, `FilterDrawer.tsx`, `stores/useSidebarStore.ts` | `{ filters, activeCount, onClear, children }`; `children` es el contenido que queda a la derecha |
 | Tabla | `components/ui/DataTable.tsx` | `{ columns, rows, getRowKey, sort, onSortChange, caption }` |
 | Paginación | `components/ui/Pagination.tsx` | `{ page, onPageChange, onSizeChange }` con `PageInfo` |
 | Otras | `components/ui/{Select,Badge,EmptyState,Skeleton}.tsx` | |

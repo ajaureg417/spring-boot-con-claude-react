@@ -40,12 +40,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: durante la espera los botones usan `aria-disabled`, no `disabled`, para no perder el foco. Si la acción quita de la página el botón que abrió el modal (la fila eliminada), la pantalla decide adónde va el foco (D-07).
   - Commit: "Agrega el modal de confirmación"
 
-- [ ] **B-05** Sidebar de filtros colapsable
+- [x] **B-05** Sidebar de filtros colapsable
   - Depende de: B-02
   - Cubre: RF-02-07, RNF-02-02
-  - Archivos: `components/layout/FilterSidebar.tsx`, `stores/useSidebarStore.ts`
+  - Archivos: `components/layout/{FilterSidebar,FilterDrawer}.tsx`, `stores/useSidebarStore.ts`, `hooks/useIsDesktop.ts`
   - Hecho cuando: se cumple CA-02-5 completo
   - Verificación: `npm run build && npm run lint`; navegador en escritorio y 375 px, recarga incluida
+  - Nota: `FilterSidebar` envuelve el contenido: recibe los filtros en `filters` y la tabla en `children`, para que el botón y el ancho de la tabla se resuelvan en un solo lugar. El panel de móvil se usa por debajo de 768 px.
   - Commit: "Agrega el sidebar de filtros colapsable"
 
 - [ ] **B-06** Tabla, paginación y estados
