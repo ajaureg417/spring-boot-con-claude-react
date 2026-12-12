@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { todayIso } from '../lib/dates.ts'
+import { isRangeInverted, todayIso } from '../lib/dates.ts'
 import { pageParamSchema, pageSchema, pageSizeParamSchema } from './page.ts'
 
 // Lo que devuelve la API. Los campos que la base admite vacíos son nullable: los exige el
@@ -65,6 +65,11 @@ export const customerQuerySchema = z.object({
 })
 export type CustomerQuery = z.infer<typeof customerQuerySchema>
 export type CustomerFilters = Omit<CustomerQuery, 'page' | 'size' | 'sort'>
+
+/** Con un rango de fechas invertido, la API respondería 400. */
+export function hasInvertedRange({ birthFrom, birthTo, createdFrom, createdTo }: CustomerFilters): boolean {
+  return isRangeInverted(birthFrom, birthTo) || isRangeInverted(createdFrom, createdTo)
+}
 
 const requiredText = (max: number, required: string, tooLong: string) =>
   z.string().trim().min(1, required).max(max, tooLong)

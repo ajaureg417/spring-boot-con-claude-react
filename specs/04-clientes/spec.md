@@ -85,3 +85,4 @@ Buscar, filtrar, ver, crear, editar y eliminar clientes.
 - Facturas del cliente.
 - Restaurar clientes eliminados: la API no lo ofrece.
 - Buscar nombre y apellido juntos («Ana Pérez»): la API compara el texto con cada campo por separado.
+- Buscar sin tildes («concepcion»): la API distingue las tildes.

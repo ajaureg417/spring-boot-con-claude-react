@@ -1,5 +1,7 @@
 import { Navigate } from 'react-router'
+import { CustomerFilters } from '../components/customers/CustomerFilters.tsx'
 import { CustomerTable } from '../components/customers/CustomerTable.tsx'
+import { FilterSidebar } from '../components/layout/FilterSidebar.tsx'
 import { Button } from '../components/ui/Button.tsx'
 import { EmptyState } from '../components/ui/EmptyState.tsx'
 import { ErrorState } from '../components/ui/ErrorState.tsx'
@@ -7,27 +9,31 @@ import { Pagination } from '../components/ui/Pagination.tsx'
 import { Skeleton } from '../components/ui/Skeleton.tsx'
 import { useCustomerFilters } from '../hooks/useCustomerFilters.ts'
 import { useCustomers } from '../hooks/useCustomers.ts'
+import { hasInvertedRange } from '../schemas/customer.ts'
 
 export function CustomersPage() {
-  const { query, activeCount, clearFilters, setSort, setPage, setSize, getPageSearch } = useCustomerFilters()
+  const { filters, query, activeCount, setFilters, clearFilters, setSort, setPage, setSize, getPageSearch } =
+    useCustomerFilters()
   const { data, error, isPending, isPlaceholderData, refetch } = useCustomers(query)
 
-  // La página pedida ya no existe: se pasa a la última.
-  const isPastEnd = data !== undefined && !isPlaceholderData && data.page.totalPages > 0 && query.page > data.page.totalPages
-  const isEmpty = data?.page.totalElements === 0
+  function renderResults() {
+    if (hasInvertedRange(query)) {
+      return <EmptyState title="Revisa las fechas">«Desde» no puede ser posterior a «Hasta».</EmptyState>
+    }
+    if (isPending) return <Skeleton rows={query.size} />
+    if (!data) {
+      return (
+        <ErrorState
+          title="No se pudieron cargar los clientes"
+          message={error.message}
+          onRetry={() => void refetch()}
+        />
+      )
+    }
 
-  return (
-    <section className="space-y-6">
-      <h1 className="text-3xl">Clientes</h1>
-
-      {isPastEnd && <Navigate to={{ search: getPageSearch(data.page.totalPages) }} replace />}
-      {(isPending || isPastEnd) && <Skeleton rows={query.size} />}
-
-      {error && (
-        <ErrorState title="No se pudieron cargar los clientes" message={error.message} onRetry={() => void refetch()} />
-      )}
-
-      {isEmpty && activeCount > 0 && (
+    const { totalElements, totalPages } = data.page
+    if (totalElements === 0 && activeCount > 0) {
+      return (
         <EmptyState
           title="Ningún cliente cumple estos filtros"
           action={
@@ -38,20 +44,50 @@ export function CustomersPage() {
         >
           Cambia o quita alguno para ver más resultados.
         </EmptyState>
-      )}
-      {isEmpty && activeCount === 0 && <EmptyState title="Todavía no hay clientes" />}
+      )
+    }
+    if (totalElements === 0) return <EmptyState title="Todavía no hay clientes" />
 
-      {data && !isEmpty && !isPastEnd && (
-        <div className="space-y-4">
-          <CustomerTable
-            customers={data.content}
-            sort={query.sort}
-            onSortChange={setSort}
-            isUpdating={isPlaceholderData}
+    // La página pedida ya no existe: se pasa a la última.
+    if (!isPlaceholderData && query.page > totalPages) {
+      return (
+        <>
+          <Navigate to={{ search: getPageSearch(totalPages) }} replace />
+          <Skeleton rows={query.size} />
+        </>
+      )
+    }
+
+    return (
+      <div className="space-y-4">
+        {error && (
+          <ErrorState
+            title="No se pudo actualizar el listado"
+            message={error.message}
+            onRetry={() => void refetch()}
           />
-          <Pagination page={data.page} onPageChange={setPage} onSizeChange={setSize} />
-        </div>
-      )}
+        )}
+        <CustomerTable
+          customers={data.content}
+          sort={query.sort}
+          onSortChange={setSort}
+          isUpdating={isPlaceholderData}
+        />
+        <Pagination page={data.page} onPageChange={setPage} onSizeChange={setSize} />
+      </div>
+    )
+  }
+
+  return (
+    <section className="space-y-6">
+      <h1 className="text-3xl">Clientes</h1>
+      <FilterSidebar
+        filters={<CustomerFilters filters={filters} onChange={setFilters} />}
+        activeCount={activeCount}
+        onClear={clearFilters}
+      >
+        {renderResults()}
+      </FilterSidebar>
     </section>
   )
 }

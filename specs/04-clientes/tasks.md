@@ -31,12 +31,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: `http.ts` explica los 502, 503 y 504, que responde el proxy cuando el backend está detenido. El teléfono y la dirección se ven en el detalle, no en la tabla.
   - Commit: "Agrega el listado de clientes"
 
-- [ ] **D-04** Búsqueda y filtros en el sidebar
+- [x] **D-04** Búsqueda y filtros en el sidebar
   - Depende de: D-03
   - Cubre: RF-04-03, RF-04-04, RF-04-06
-  - Archivos: `components/customers/CustomerFilters.tsx`, `pages/CustomersPage.tsx`
+  - Archivos: `components/customers/CustomerFilters.tsx`, `components/ui/{DateRangeField,DataTable}.tsx`, `pages/CustomersPage.tsx`, `hooks/useCustomers.ts`, `schemas/customer.ts`, `lib/dates.ts`
   - Hecho cuando: se cumple CA-04-2; el contador del sidebar coincide con los filtros activos
   - Verificación: `npm run build && npm run lint`; navegador con cada filtro, combinados y con rango invertido; 375 px
+  - Nota: solo se filtra por fechas entre 1900 y 2099, porque al escribir 1990 el navegador avisa también de los años 1, 19 y 199.
   - Commit: "Agrega la búsqueda y los filtros de clientes"
 
 - [ ] **D-05** Detalle del cliente

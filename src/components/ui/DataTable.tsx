@@ -30,7 +30,7 @@ const ARIA_SORT = { asc: 'ascending', desc: 'descending' } as const
 
 // La primera columna queda fija al desplazar la tabla en horizontal (móvil). Los bordes van
 // en las celdas, con border-separate: si no, el fondo de la columna fija los tapa.
-const FIRST_COLUMN = 'first:sticky first:left-0 first:min-w-36 first:whitespace-normal'
+const FIRST_COLUMN = 'first:sticky first:left-0 first:min-w-32 first:whitespace-normal'
 
 export function DataTable<T>({
   caption,
@@ -59,7 +59,7 @@ export function DataTable<T>({
                   key={key}
                   scope="col"
                   aria-sort={direction && ARIA_SORT[direction]}
-                  className={`border-b border-line-strong bg-surface font-semibold ${FIRST_COLUMN} ${sortKey ? '' : 'px-4 py-3'} ${align === 'right' ? 'text-right' : ''}`}
+                  className={`border-b border-line-strong bg-surface font-semibold ${FIRST_COLUMN} ${sortKey ? '' : 'px-3 py-3'} ${align === 'right' ? 'text-right' : ''}`}
                 >
                   {sortKey === undefined ? (
                     header
@@ -67,7 +67,7 @@ export function DataTable<T>({
                     <button
                       type="button"
                       onClick={() => toggleSort(sortKey)}
-                      className={`flex w-full cursor-pointer items-center gap-2 px-4 py-3 -outline-offset-4 hover:bg-petrol-soft ${align === 'right' ? 'justify-end' : ''}`}
+                      className={`flex w-full cursor-pointer items-center gap-2 px-3 py-3 -outline-offset-4 hover:bg-petrol-soft ${align === 'right' ? 'justify-end' : ''}`}
                     >
                       {header}
                       <SortIcon direction={direction} />
@@ -84,7 +84,7 @@ export function DataTable<T>({
               {columns.map(({ key, render, align }) => (
                 <td
                   key={key}
-                  className={`border-b border-line bg-surface px-4 py-3 group-last:border-b-0 group-hover:bg-canvas ${FIRST_COLUMN} ${align === 'right' ? 'text-right' : ''}`}
+                  className={`border-b border-line bg-surface px-3 py-3 group-last:border-b-0 group-hover:bg-canvas ${FIRST_COLUMN} ${align === 'right' ? 'text-right' : ''}`}
                 >
                   {render(row)}
                 </td>

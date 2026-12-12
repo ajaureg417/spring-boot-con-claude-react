@@ -1,6 +1,6 @@
 import { keepPreviousData, skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '../lib/queryKeys.ts'
-import type { CustomerFormValues, CustomerQuery } from '../schemas/customer.ts'
+import { hasInvertedRange, type CustomerFormValues, type CustomerQuery } from '../schemas/customer.ts'
 import {
   createCustomer,
   deleteCustomer,
@@ -13,7 +13,7 @@ export function useCustomers(query: CustomerQuery) {
   return useQuery({
     queryKey: queryKeys.customers.list(query),
     // signal: al cambiar la búsqueda se cancela la petición anterior.
-    queryFn: ({ signal }) => getCustomers(query, signal),
+    queryFn: hasInvertedRange(query) ? skipToken : ({ signal }) => getCustomers(query, signal),
     placeholderData: keepPreviousData,
   })
 }

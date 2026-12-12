@@ -27,3 +27,8 @@ export function todayIso(): string {
   const day = String(now.getDate()).padStart(2, '0')
   return `${now.getFullYear()}-${month}-${day}`
 }
+
+/** true si el rango empieza después de terminar. Un extremo sin fecha no limita. */
+export function isRangeInverted(from: string | undefined, to: string | undefined): boolean {
+  return from !== undefined && to !== undefined && from > to
+}
