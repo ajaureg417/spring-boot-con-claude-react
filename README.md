@@ -4,9 +4,9 @@ Frontend en React + TypeScript que consume la API REST del backend Spring Boot
 (carpeta hermana `../3-spring-api`). Esa API gestiona clientes, facturas y
 usuarios. Proyecto del curso de Spring Boot con Claude Code.
 
-> **Estado actual:** está lista la base (proyecto, identidad visual, layout y piezas
-> de interfaz). Siguen el inicio de sesión y la administración de clientes, usuarios
-> y roles. El avance está en [`specs/README.md`](specs/README.md).
+> **Estado actual:** están listas la base (proyecto, identidad visual, layout y piezas
+> de interfaz) y la sesión (entrar, salir, renovación y permisos por rol). Sigue la
+> administración de clientes, usuarios y roles. El avance está en [`specs/README.md`](specs/README.md).
 
 ## Stack
 
@@ -40,7 +40,8 @@ npm install
 npm run dev
 ```
 
-3. Abre `http://localhost:5173`.
+3. Abre `http://localhost:5173` y entra con el administrador que creó el backend:
+   `ADMIN_EMAIL` y `ADMIN_PASSWORD` de su archivo `.env`.
 
 ## Comandos
 
@@ -58,10 +59,11 @@ Un cambio se da por terminado solo si `npm run build` y `npm run lint` pasan sin
 ```
 src/
 ├── main.tsx              # StrictMode + QueryClientProvider + devtools
-├── App.tsx               # router con Layout como ruta raíz
+├── App.tsx               # router: /login es pública; lo demás exige sesión y usa el Layout
 ├── index.css             # Tailwind e identidad visual: colores, fuente y animaciones en @theme
 ├── components/
 │   ├── layout/           # Layout, Header, Navbar, Footer, FilterSidebar
+│   ├── auth/             # LoginForm, RequireAuth, RequirePermission
 │   ├── ui/               # piezas reutilizables (ver «Piezas de interfaz»)
 │   └── {recurso}/        # componentes de un recurso (CustomerForm, CustomerList...)
 ├── pages/                # una página por ruta; orquesta hooks y componentes
@@ -69,7 +71,7 @@ src/
 ├── stores/               # stores de Zustand (estado global del cliente)
 ├── schemas/              # esquemas Zod + tipos con z.infer
 ├── services/             # funciones que llaman a la API
-└── lib/                  # http.ts, queryClient.ts, queryKeys.ts, utilidades puras
+└── lib/                  # http.ts, permissions.ts, queryClient.ts, queryKeys.ts, utilidades puras
 ```
 
 ## Piezas de interfaz
@@ -105,7 +107,38 @@ La dirección visual y sus motivos están en
 - **URL de la API:** por defecto es la del mismo origen. Para otra URL, define
   `VITE_API_URL` (ver `.env.example`).
 
-Endpoints principales del backend:
+## Sesión y permisos
+
+**Entrar y salir.** Todas las páginas salvo `/login` exigen sesión (`RequireAuth`).
+Quien llega sin ella va al login y, al entrar, vuelve a la página que pidió con sus
+filtros. Si la sesión vence mientras usa la aplicación, el login lo avisa.
+
+**Renovación única.** El `access_token` dura 15 minutos. Ante un 401, `lib/http.ts`
+renueva la sesión y repite la petición una vez, sin que el usuario lo note. Nunca hay
+dos renovaciones a la vez:
+
+- Cada `refresh_token` sirve una sola vez. Si el backend recibe uno ya usado, lo toma
+  como un robo y **cierra todas las sesiones del usuario**.
+- Por eso las peticiones de una pestaña esperan la misma renovación, y las pestañas se
+  turnan con un bloqueo del navegador (`lib/sessionLock.ts`). La que esperó comprueba
+  primero si otra ya renovó.
+
+**Permisos.** `can(user, permission)`, en `lib/permissions.ts`, es el único lugar que
+traduce un rol a permisos. El menú y las rutas (`RequirePermission`) lo usan para
+decidir qué se muestra. Es comodidad, no seguridad: quien protege los datos es el
+backend, que responde 403.
+
+| Permiso | `USER` | `ADMIN` |
+|---|---|---|
+| `CUSTOMERS_READ` | Sí | Sí |
+| `CUSTOMERS_WRITE` | No | Sí |
+| `USERS_MANAGE` | No | Sí |
+
+Los detalles y los riesgos conocidos están en
+[`specs/03-sesion/plan.md`](specs/03-sesion/plan.md#3-renovación-única).
+
+## Endpoints principales del backend
+
 
 | Recurso | Ruta | Acceso |
 |---|---|---|

@@ -74,6 +74,14 @@ Antes de crear un componente, usa el que ya existe (`src/components/`):
 - **Botones que se bloquean con el foco puesto:** `aria-disabled` y no `disabled`, que haría perder el foco. El `onClick` debe comprobar la condición.
 - **Páginas:** `page.number` empieza en 0 en la API; `Pagination` y la URL empiezan en 1.
 
+## Sesión y permisos
+
+- **Usuario actual:** `useCurrentUser()` de `hooks/useAuth.ts`. La sesión es la query `['session']`: `null` es «sin sesión». No la copies a un store.
+- **Permisos:** `can(user, 'CUSTOMERS_WRITE')` de `lib/permissions.ts`. Nunca compares `user.role` en un componente. Un permiso nuevo se agrega solo en ese archivo.
+- **Página nueva:** en `App.tsx`, dentro de `RequireAuth`. Si pide un permiso, ponla como hija de `<RequirePermission permission="…" />`, y el mismo `permission` en su entrada de `NAV_ITEMS`.
+- **Renovación:** la hace `lib/http.ts`, una sola a la vez entre peticiones y pestañas. No llames a `/api/auth/refresh` desde otro sitio ni uses `fetch` directo: el backend cierra todas las sesiones si recibe dos veces el mismo refresh token.
+- **Un 401 no se maneja en cada pantalla:** `lib/queryClient.ts` pone la sesión en `null` y `RequireAuth` lleva al login.
+
 ## Stack
 
 React ≥ 19.3.1 · TypeScript (strict) · Vite · Tailwind CSS 4 · React Router

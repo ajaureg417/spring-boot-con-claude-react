@@ -40,7 +40,7 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: `/users` ya exige `USERS_MANAGE`, pero su página llega en la fase E: hasta entonces un `ADMIN` ve «Esta página no existe». Al salir a propósito no se muestra el aviso de sesión vencida ni se recuerda la página anterior.
   - Commit: "Agrega el cierre de sesión y los permisos por rol"
 
-- [ ] **C-05** Documentar la fase C
+- [x] **C-05** Documentar la fase C
   - Depende de: C-04
   - Cubre: RNF-03-03
   - Archivos: `README.md`, `CLAUDE.md`, `specs/03-sesion/spec.md` (estado), `specs/README.md`
