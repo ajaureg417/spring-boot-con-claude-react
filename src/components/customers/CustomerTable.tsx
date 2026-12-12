@@ -3,6 +3,7 @@ import { formatShortDate } from '../../lib/dates.ts'
 import type { ListReturnState } from '../../lib/listReturn.ts'
 import type { Customer } from '../../schemas/customer.ts'
 import { DataTable, type Column, type Sort } from '../ui/DataTable.tsx'
+import { RowActions } from '../ui/RowActions.tsx'
 import { TextLink } from '../ui/TextLink.tsx'
 import { CustomerStatusBadge } from './CustomerStatusBadge.tsx'
 
@@ -11,6 +12,8 @@ type CustomerTableProps = {
   sort?: Sort
   onSortChange: (sort: Sort) => void
   isUpdating: boolean
+  /** Sin él no hay columna de acciones: el usuario solo puede leer. */
+  onDelete?: (customer: Customer) => void
 }
 
 // Un registro antiguo puede no tener todos los datos.
@@ -36,11 +39,33 @@ const COLUMNS: Column<Customer>[] = [
   { key: 'createdAt', header: 'Alta', sortKey: 'createdAt', render: ({ createdAt }) => formatShortDate(createdAt) },
 ]
 
-export function CustomerTable({ customers, sort, onSortChange, isUpdating }: CustomerTableProps) {
+export function CustomerTable({ customers, sort, onSortChange, isUpdating, onDelete }: CustomerTableProps) {
+  const { search } = useLocation()
+  const listState: ListReturnState = { listSearch: search }
+
+  const actions: Column<Customer>[] = onDelete
+    ? [
+        {
+          key: 'actions',
+          header: <span className="sr-only">Acciones</span>,
+          isPinned: true,
+          render: (customer) => (
+            <RowActions
+              editLabel={`Editar a ${customer.name} ${customer.lastName}`}
+              editTo={`/customers/${customer.id}/edit`}
+              editState={listState}
+              deleteLabel={`Eliminar a ${customer.name} ${customer.lastName}`}
+              onDelete={() => onDelete(customer)}
+            />
+          ),
+        },
+      ]
+    : []
+
   return (
     <DataTable
       caption="Clientes"
-      columns={COLUMNS}
+      columns={[...COLUMNS, ...actions]}
       rows={customers}
       getRowKey={(customer) => customer.id}
       sort={sort}

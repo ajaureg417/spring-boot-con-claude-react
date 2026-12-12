@@ -49,7 +49,7 @@ Orden permitido: `id`, `name`, `lastName`, `email`, `city`, `birthDate`, `active
 | Cada parámetro se valida por separado con su propio `.catch()` de Zod | Uno inválido no borra los demás. |
 | Los campos de texto escriben en un borrador (`useDraft`) además de en la URL | React Router aplica la URL un instante después de la tecla; sin el borrador, el cursor salta al final. |
 | `placeholderData: keepPreviousData` | La tabla no parpadea al cambiar de página. |
-| Claves `['customers', 'list', filtros]` y `['customers', 'detail', id]` | Invalidar `['customers']` refresca todo. Tras eliminar, se quita el detalle del cache. |
+| Claves `['customers', 'list', filtros]` y `['customers', 'detail', id]` | Invalidar `['customers']` refresca todo. Tras eliminar, el detalle se marca como vencido sin pedirlo otra vez: si está en pantalla, daría un 404. |
 | `useDebouncedValue` de `patterns.md` | Ya está verificado. |
 | 409 con título «Recurso duplicado» va al campo email | Es la única unicidad de clientes. |
 | Las fechas se leen y se muestran en UTC (`lib/dates.ts`) | Llegan sin zona. JavaScript lee `yyyy-MM-dd` en UTC y, al mostrarlo en hora local, en América saldría el día anterior. |

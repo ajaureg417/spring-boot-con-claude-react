@@ -1,15 +1,19 @@
-import { useLocation, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { CustomerDetails } from '../components/customers/CustomerDetails.tsx'
 import { CustomerStatusBadge } from '../components/customers/CustomerStatusBadge.tsx'
+import { DeleteCustomerDialog } from '../components/customers/DeleteCustomerDialog.tsx'
+import { Button } from '../components/ui/Button.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
 import { TextLink } from '../components/ui/TextLink.tsx'
 import { useCurrentUser } from '../hooks/useAuth.ts'
-import { useCustomer } from '../hooks/useCustomers.ts'
+import { useConfirmDelete } from '../hooks/useConfirmDelete.ts'
+import { useCustomer, useDeleteCustomer } from '../hooks/useCustomers.ts'
 import { isNotFound } from '../lib/http.ts'
 import { readListSearch } from '../lib/listReturn.ts'
 import { can } from '../lib/permissions.ts'
 import { parseId } from '../lib/routeParams.ts'
+import type { Customer } from '../schemas/customer.ts'
 
 export function CustomerDetailPage() {
   const id = parseId(useParams().id)
@@ -19,9 +23,16 @@ export function CustomerDetailPage() {
   // Si al actualizar resulta que ya no existe, no se siguen mostrando sus datos.
   const customer = isNotFound(error) ? undefined : data
 
+  const navigate = useNavigate()
+  const listPath = { pathname: '/customers', search: readListSearch(location.state) }
+  const deletion = useConfirmDelete<Customer>(useDeleteCustomer(), {
+    describe: ({ name, lastName }) => `el cliente ${name} ${lastName}`,
+    onGone: () => void navigate(listPath, { replace: true }),
+  })
+
   return (
     <section className="max-w-3xl space-y-6">
-      <TextLink to={{ pathname: '/customers', search: readListSearch(location.state) }} className="inline-block">
+      <TextLink to={listPath} className="inline-block">
         Volver a clientes
       </TextLink>
       {customer ? (
@@ -38,6 +49,9 @@ export function CustomerDetailPage() {
               <ButtonLink to={`/customers/${customer.id}/edit`} state={location.state}>
                 Editar
               </ButtonLink>
+              <Button variant="danger" onClick={() => deletion.ask(customer)}>
+                Eliminar
+              </Button>
             </div>
           )}
         </>
@@ -53,6 +67,7 @@ export function CustomerDetailPage() {
           />
         </>
       )}
+      {deletion.item && <DeleteCustomerDialog customer={deletion.item} {...deletion.dialogProps} />}
     </section>
   )
 }

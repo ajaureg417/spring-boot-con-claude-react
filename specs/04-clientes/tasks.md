@@ -58,12 +58,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: piezas nuevas en `components/ui/`: `ButtonLink`, `TextLink`, `Checkbox` y `DetailState`. `lib/formErrors.ts` suma `isDuplicateError`. Al guardar se va al detalle del cliente. Los permisos de CA-04-6 se comprueban con un `USER` en la D-07.
   - Commit: "Agrega el alta y la edición de clientes"
 
-- [ ] **D-07** Eliminar clientes
+- [x] **D-07** Eliminar clientes
   - Depende de: D-06
   - Cubre: RF-04-10, RF-04-11, RF-04-12
   - Archivos: `pages/{CustomersPage,CustomerDetailPage}.tsx`, `components/customers/CustomerTable.tsx`
   - Hecho cuando: se cumple CA-04-5
   - Verificación: `npm run build && npm run lint`; navegador con clientes de prueba creados para eso, incluido el último de una página y uno ya eliminado
+  - Nota: `hooks/useConfirmDelete.ts` reúne el modal, los mensajes y el 404 para cualquier recurso; `RowActions` son los botones de cada fila.
   - Commit: "Agrega la eliminación de clientes con confirmación"
 
 - [ ] **D-08** Documentar la fase D

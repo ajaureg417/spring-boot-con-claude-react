@@ -49,8 +49,11 @@ export function useDeleteCustomer() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteCustomer,
-    onSuccess: (_, id) => queryClient.removeQueries({ queryKey: queryKeys.customers.detail(id) }),
     // También si falla: un 404 significa que otra persona ya lo eliminó.
-    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.customers.lists }),
+    onSettled: (_data, _error, id) => {
+      // refetchType none: si su detalle está en pantalla, pedirlo otra vez daría un 404.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.customers.detail(id), refetchType: 'none' })
+      return queryClient.invalidateQueries({ queryKey: queryKeys.customers.lists })
+    },
   })
 }
