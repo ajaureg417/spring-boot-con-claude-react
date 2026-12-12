@@ -5,7 +5,7 @@ Frontend en React + TypeScript que consume la API REST del backend Spring Boot
 usuarios. Proyecto del curso de Spring Boot con Claude Code.
 
 > **Estado actual:** están listas la base, la sesión (entrar, salir, renovación y
-> permisos por rol) y la administración de clientes y usuarios. Siguen los roles. El avance está en [`specs/README.md`](specs/README.md).
+> permisos por rol) y la administración de clientes, usuarios y roles. Falta el cierre. El avance está en [`specs/README.md`](specs/README.md).
 
 ## Stack
 
@@ -128,15 +128,15 @@ dos renovaciones a la vez:
   primero si otra ya renovó.
 
 **Permisos.** `can(user, permission)`, en `lib/permissions.ts`, es el único lugar que
-traduce un rol a permisos. El menú y las rutas (`RequirePermission`) lo usan para
+decide qué puede hacer un usuario, con los `permissions` que el backend envía al entrar. El menú y las rutas (`RequirePermission`) lo usan para
 decidir qué se muestra. Es comodidad, no seguridad: quien protege los datos es el
 backend, que responde 403.
 
-| Permiso | `USER` | `ADMIN` |
-|---|---|---|
-| `CUSTOMERS_READ` | Sí | Sí |
-| `CUSTOMERS_WRITE` | No | Sí |
-| `USERS_MANAGE` | No | Sí |
+| Permiso | Quién lo tiene |
+|---|---|
+| `CUSTOMERS_READ`, `CUSTOMERS_WRITE` | Los roles que lo incluyan |
+| `INVOICES_READ`, `INVOICES_WRITE` | Los roles que lo incluyan. Solo cuentan en la API: aquí no hay pantallas de facturas |
+| `ACCESS_MANAGE` (usuarios y roles) | Solo `ADMIN`; no se puede asignar a otro rol |
 
 Los detalles y los riesgos conocidos están en
 [`specs/03-sesion/plan.md`](specs/03-sesion/plan.md#3-renovación-única).
@@ -158,7 +158,7 @@ Los detalles y los riesgos conocidos están en
 
 ## Usuarios
 
-`/users`, `/users/new`, `/users/:id` y `/users/:id/edit`. Exigen el permiso `USERS_MANAGE`.
+`/users`, `/users/new`, `/users/:id` y `/users/:id/edit`. Solo para `ADMIN`.
 
 - **Se buscan por email** y se filtran por rol y estado. La API no guarda el nombre.
 - **Protecciones:** nadie puede eliminarse, deshabilitarse ni quitarse el rol `ADMIN` a sí
@@ -168,15 +168,26 @@ Los detalles y los riesgos conocidos están en
   acceso hasta 15 minutos, lo que dura su token.
 - **Cambiar tu propio email o contraseña** cierra tu sesión, con aviso previo.
 
-## Endpoints principales del backend
+## Roles
 
+`/roles`, `/roles/new` y `/roles/:id/edit`. Solo para `ADMIN`.
+
+- **Crear un rol** es darle un nombre y elegir qué permite sobre clientes y facturas.
+  Escribir incluye leer. El nombre no se puede cambiar después.
+- **`USER` y `ADMIN`** son del sistema: se ven, pero no se editan ni se eliminan.
+- **Un rol con usuarios** no se puede eliminar: antes hay que asignarles otro.
+- **Al cambiar los permisos** de un rol se cierra la sesión de sus usuarios. Los anteriores
+  pueden durar hasta 15 minutos.
+
+## Endpoints principales del backend
 
 | Recurso | Ruta | Acceso |
 |---|---|---|
 | Autenticación | `/api/auth` (`csrf`, `login`, `refresh`, `logout`, `me`) | Público, salvo `me` |
-| Clientes | `/api/customers` (paginado, filtros, exportación) | Lectura `USER`/`ADMIN`; escritura `ADMIN` |
-| Facturas | `/api/invoices` (+ `/stats`) | Lectura `USER`/`ADMIN`; escritura `ADMIN` |
+| Clientes | `/api/customers` (paginado, filtros, exportación) | `CUSTOMERS_READ`; escritura `CUSTOMERS_WRITE` |
+| Facturas | `/api/invoices` (+ `/stats`) | `INVOICES_READ`; escritura `INVOICES_WRITE` |
 | Usuarios | `/api/users` | Solo `ADMIN` |
+| Roles | `/api/roles` | Solo `ADMIN` |
 
 El contrato completo (DTOs, filtros, paginación, errores) está en el
 `README.md` y el `CLAUDE.md` del backend. El `CLAUDE.md` de este proyecto los

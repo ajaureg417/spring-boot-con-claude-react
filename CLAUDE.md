@@ -99,7 +99,8 @@ Clientes es el modelo (`CustomersPage`); cópialo para un recurso nuevo:
 ## Sesión y permisos
 
 - **Usuario actual:** `useCurrentUser()` de `hooks/useAuth.ts`. La sesión es la query `['session']`: `null` es «sin sesión». No la copies a un store.
-- **Permisos:** `can(user, 'CUSTOMERS_WRITE')` de `lib/permissions.ts`. Nunca compares `user.role` en un componente. Un permiso nuevo se agrega solo en ese archivo.
+- **Permisos:** `can(user, 'CUSTOMERS_WRITE')` de `lib/permissions.ts`. Lee los `permissions` que envía el backend; nunca compares `user.role` en un componente. `ACCESS_MANAGE` (usuarios y roles) no existe en la API: equivale a ser `ADMIN`. Un permiso nuevo nace en el backend (enum `Permission`) y se copia en `permissionSchema` y `PERMISSION_RESOURCES`.
+- **Roles:** son datos de la API, no un enum. Para elegir uno, `useRoleNames()` con `RoleOptions`.
 - **Página nueva:** en `App.tsx`, dentro de `RequireAuth`. Si pide un permiso, ponla como hija de `<RequirePermission permission="…" />`, y el mismo `permission` en su entrada de `NAV_ITEMS`.
 - **Renovación:** la hace `lib/http.ts`, una sola a la vez entre peticiones y pestañas. No llames a `/api/auth/refresh` desde otro sitio ni uses `fetch` directo: el backend cierra todas las sesiones si recibe dos veces el mismo refresh token.
 - **Un 401 no se maneja en cada pantalla:** `lib/queryClient.ts` pone la sesión en `null` y `RequireAuth` lleva al login.
