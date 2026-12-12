@@ -1,6 +1,7 @@
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { CustomerForm } from '../components/customers/CustomerForm.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { useCustomer, useUpdateCustomer } from '../hooks/useCustomers.ts'
 import { parseId } from '../lib/routeParams.ts'
 import { toCustomerFormValues } from '../schemas/customer.ts'
@@ -16,6 +17,7 @@ export function CustomerEditPage() {
 
   return (
     <section className="max-w-3xl space-y-6">
+      <PageTitle>Editar cliente</PageTitle>
       <h1 className="text-3xl">{customer ? `Editar a ${customer.name} ${customer.lastName}` : 'Editar cliente'}</h1>
       {customer ? (
         // key: al pasar a otro cliente, el formulario empieza de nuevo con sus datos.

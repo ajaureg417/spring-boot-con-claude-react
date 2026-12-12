@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from 'react-router'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { UserForm } from '../components/users/UserForm.tsx'
 import { useRoleNames } from '../hooks/useRoles.ts'
 import { useCreateUser } from '../hooks/useUsers.ts'
@@ -14,6 +15,7 @@ export function UserCreatePage() {
 
   return (
     <section className="max-w-xl space-y-6">
+      <PageTitle>Nuevo usuario</PageTitle>
       <h1 className="text-3xl">Nuevo usuario</h1>
       <UserForm
         roleNames={roleNames}

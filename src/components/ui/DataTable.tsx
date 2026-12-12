@@ -50,7 +50,8 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-md border border-line bg-surface">
+    // relative: sin él, los textos sr-only de la tabla se salen y ensanchan la página en móvil.
+    <div className="relative overflow-x-auto rounded-md border border-line bg-surface">
       <table aria-busy={isUpdating} className="w-full border-separate border-spacing-0 text-left whitespace-nowrap">
         <caption className="sr-only">{caption}</caption>
         <thead>

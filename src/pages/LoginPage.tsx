@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router'
 import { LoginForm } from '../components/auth/LoginForm.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { useCurrentUser, useLogin } from '../hooks/useAuth.ts'
 import { APP_NAME } from '../lib/config.ts'
 import { readLoginState } from '../lib/loginRedirect.ts'
@@ -14,6 +15,7 @@ export function LoginPage() {
 
   return (
     <main className="grid min-h-screen place-items-center bg-ink px-4 py-10">
+      <PageTitle>Iniciar sesión</PageTitle>
       <div className="w-full max-w-sm">
         <p className="mb-8 text-3xl font-bold font-stretch-expanded text-surface">{APP_NAME}</p>
         <h1 className="inline-block rounded-t-lg bg-canvas px-5 pt-3 pb-1 text-lg">Iniciar sesión</h1>

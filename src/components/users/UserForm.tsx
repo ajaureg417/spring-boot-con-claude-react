@@ -89,7 +89,6 @@ export function UserForm({
           id="password"
           type="password"
           autoComplete="new-password"
-          aria-describedby="password-hint"
           aria-invalid={errors.password ? true : undefined}
           {...register('password')}
         />

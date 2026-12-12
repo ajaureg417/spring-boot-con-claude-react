@@ -3,6 +3,7 @@ import { useLocation } from 'react-router'
 import { FilterSidebar } from '../components/layout/FilterSidebar.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { ListResults } from '../components/ui/ListResults.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { DeleteUserDialog } from '../components/users/DeleteUserDialog.tsx'
 import { UserFilters } from '../components/users/UserFilters.tsx'
 import { UserTable } from '../components/users/UserTable.tsx'
@@ -37,6 +38,7 @@ export function UsersPage() {
 
   return (
     <section className="space-y-6">
+      <PageTitle>Usuarios</PageTitle>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 ref={headingRef} tabIndex={-1} className="text-3xl outline-none">
           Usuarios

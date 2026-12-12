@@ -3,13 +3,14 @@
 Se ejecutan **una a una** con la skill `sdd-next-task`. Definición de "hecho" en la
 [constitución](../constitution.md#5-calidad-definición-de-hecho). Rama `feature/cierre`.
 
-- [ ] **F-01** Revisión de accesibilidad y móvil
+- [x] **F-01** Revisión de accesibilidad y móvil
   - Depende de: M-09
   - Cubre: RNF-06-01
   - Archivos: los que la revisión señale en `src/components/` y `src/pages/`
   - Hecho cuando: se cumple CA-06-1
   - Verificación: `npm run build && npm run lint`; recorrido con teclado; Lighthouse; 375 px
   - Commit: "Corrige la accesibilidad de las pantallas"
+  - Nota: Lighthouse da 100 en 12 pantallas. No se probó con un lector de pantalla real.
 
 - [ ] **F-02** Carga diferida de páginas
   - Depende de: F-01

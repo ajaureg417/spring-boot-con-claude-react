@@ -23,7 +23,7 @@ En orden de ejecución:
 | D | [04 Clientes](04-clientes/spec.md) ([tareas](04-clientes/tasks.md)) | `4-react` | 8 / 8 | Hecha |
 | E | [05 Usuarios](05-usuarios/spec.md) ([tareas](05-usuarios/tasks.md)) | `4-react` | 6 / 6 | Hecha |
 | M | [13 Roles](../../3-spring-api/specs/13-roles/spec.md) ([tareas](../../3-spring-api/specs/13-roles/tasks.md)) | ambos | 9 / 9 | Hecha |
-| F | [06 Cierre](06-cierre/spec.md) ([tareas](06-cierre/tasks.md)) | `4-react` | 0 / 4 | Pendiente |
+| F | [06 Cierre](06-cierre/spec.md) ([tareas](06-cierre/tasks.md)) | `4-react` | 1 / 4 | En curso |
 
 Las specs 01 y 09 a 12 (fases A, I, J, K y L) están en
 [`3-spring-api/specs/`](../../3-spring-api/specs/). Sus cambios de backend están hechos. Las

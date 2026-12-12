@@ -5,6 +5,7 @@ import { DeleteCustomerDialog } from '../components/customers/DeleteCustomerDial
 import { Button } from '../components/ui/Button.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { TextLink } from '../components/ui/TextLink.tsx'
 import { useCurrentUser } from '../hooks/useAuth.ts'
 import { useConfirmDelete } from '../hooks/useConfirmDelete.ts'
@@ -32,6 +33,7 @@ export function CustomerDetailPage() {
 
   return (
     <section className="max-w-3xl space-y-6">
+      <PageTitle>{customer ? `${customer.name} ${customer.lastName}` : 'Cliente'}</PageTitle>
       <TextLink to={listPath} className="inline-block">
         Volver a clientes
       </TextLink>

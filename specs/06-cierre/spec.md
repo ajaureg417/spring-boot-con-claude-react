@@ -4,7 +4,7 @@
 |---|---|
 | Fase | F |
 | Repo | `4-react` |
-| Estado | Pendiente |
+| Estado | En curso |
 | Depende de | Specs 02 a 05 y [13](../../../3-spring-api/specs/13-roles/spec.md) |
 | La necesitan | — |
 | Constitución | [`../constitution.md`](../constitution.md) |

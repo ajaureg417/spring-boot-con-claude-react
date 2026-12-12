@@ -4,6 +4,7 @@ import { useCurrentUser } from '../../hooks/useAuth.ts'
 import type { LoginState } from '../../lib/loginRedirect.ts'
 import { useLogoutStore } from '../../stores/useLogoutStore.ts'
 import { ErrorState } from '../ui/ErrorState.tsx'
+import { PageTitle } from '../ui/PageTitle.tsx'
 
 export function RequireAuth() {
   const { data: user, error, refetch } = useCurrentUser()
@@ -26,6 +27,7 @@ export function RequireAuth() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-16">
+      <PageTitle>Cargando</PageTitle>
       {error ? (
         <ErrorState title="No se pudo comprobar tu sesión" message={error.message} onRetry={() => void refetch()} />
       ) : (

@@ -3,6 +3,7 @@ import { RoleTable } from '../components/roles/RoleTable.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog.tsx'
 import { ErrorState } from '../components/ui/ErrorState.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { Skeleton } from '../components/ui/Skeleton.tsx'
 import { useConfirmDelete } from '../hooks/useConfirmDelete.ts'
 import { useDeleteRole, useRoles } from '../hooks/useRoles.ts'
@@ -18,6 +19,7 @@ export function RolesPage() {
 
   return (
     <section className="space-y-6">
+      <PageTitle>Roles</PageTitle>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 ref={headingRef} tabIndex={-1} className="text-3xl outline-none">
           Roles

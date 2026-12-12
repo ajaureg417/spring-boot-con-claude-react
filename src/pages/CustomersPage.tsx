@@ -7,6 +7,7 @@ import { FilterSidebar } from '../components/layout/FilterSidebar.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { EmptyState } from '../components/ui/EmptyState.tsx'
 import { ListResults } from '../components/ui/ListResults.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { useCurrentUser } from '../hooks/useAuth.ts'
 import { useConfirmDelete } from '../hooks/useConfirmDelete.ts'
 import { useCustomerFilters } from '../hooks/useCustomerFilters.ts'
@@ -37,6 +38,7 @@ export function CustomersPage() {
 
   return (
     <section className="space-y-6">
+      <PageTitle>Clientes</PageTitle>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 ref={headingRef} tabIndex={-1} className="text-3xl outline-none">
           Clientes

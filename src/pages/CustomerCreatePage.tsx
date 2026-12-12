@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from 'react-router'
 import { CustomerForm } from '../components/customers/CustomerForm.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { useCreateCustomer } from '../hooks/useCustomers.ts'
 import { readListSearch } from '../lib/listReturn.ts'
 import { useFlashStore } from '../stores/useFlashStore.ts'
@@ -12,6 +13,7 @@ export function CustomerCreatePage() {
 
   return (
     <section className="max-w-3xl space-y-6">
+      <PageTitle>Nuevo cliente</PageTitle>
       <h1 className="text-3xl">Nuevo cliente</h1>
       <CustomerForm
         isPending={createCustomer.isPending}

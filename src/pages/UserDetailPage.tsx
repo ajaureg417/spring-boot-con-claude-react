@@ -3,6 +3,7 @@ import { Button } from '../components/ui/Button.tsx'
 import { ButtonLink } from '../components/ui/ButtonLink.tsx'
 import { Detail, DetailList } from '../components/ui/DetailList.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { TextLink } from '../components/ui/TextLink.tsx'
 import { DeleteUserDialog } from '../components/users/DeleteUserDialog.tsx'
 import { RoleBadge, UserStatusBadge } from '../components/users/UserBadges.tsx'
@@ -31,6 +32,7 @@ export function UserDetailPage() {
 
   return (
     <section className="max-w-3xl space-y-6">
+      <PageTitle>{user ? user.email : 'Usuario'}</PageTitle>
       <TextLink to={listPath} className="inline-block">
         Volver a usuarios
       </TextLink>

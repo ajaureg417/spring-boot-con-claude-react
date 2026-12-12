@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { UserForm } from '../components/users/UserForm.tsx'
 import { useCurrentUser, useLogout } from '../hooks/useAuth.ts'
 import { useRoleNames } from '../hooks/useRoles.ts'
@@ -70,6 +71,7 @@ export function UserEditPage() {
 
   return (
     <section className="max-w-xl space-y-6">
+      <PageTitle>Editar usuario</PageTitle>
       <h1 className="text-3xl break-words">{user ? `Editar a ${user.email}` : 'Editar usuario'}</h1>
       {user ? (
         <UserForm

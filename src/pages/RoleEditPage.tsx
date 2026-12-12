@@ -2,6 +2,7 @@ import { useNavigate, useParams } from 'react-router'
 import { RoleForm } from '../components/roles/RoleForm.tsx'
 import { DetailState } from '../components/ui/DetailState.tsx'
 import { EmptyState } from '../components/ui/EmptyState.tsx'
+import { PageTitle } from '../components/ui/PageTitle.tsx'
 import { TextLink } from '../components/ui/TextLink.tsx'
 import { useRole, useUpdateRole } from '../hooks/useRoles.ts'
 import { isNotFound } from '../lib/http.ts'
@@ -49,6 +50,7 @@ export function RoleEditPage() {
 
   return (
     <section className="max-w-xl space-y-6">
+      <PageTitle>Editar rol</PageTitle>
       <h1 className="text-3xl break-words">{role ? `Editar el rol ${role.name}` : 'Editar rol'}</h1>
       {role ? (
         renderForm(role)

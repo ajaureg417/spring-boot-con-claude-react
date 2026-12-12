@@ -1,9 +1,12 @@
 import { Outlet, ScrollRestoration } from 'react-router'
+import { useFocusOnNavigation } from '../../hooks/useFocusOnNavigation.ts'
 import { FlashMessages } from '../ui/FlashMessages.tsx'
 import { Footer } from './Footer.tsx'
 import { Header } from './Header.tsx'
 
 export function Layout() {
+  const mainRef = useFocusOnNavigation<HTMLElement>()
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -14,7 +17,12 @@ export function Layout() {
       </a>
       <FlashMessages />
       <Header />
-      <main id="contenido" tabIndex={-1} className="w-full flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8">
+      <main
+        ref={mainRef}
+        id="contenido"
+        tabIndex={-1}
+        className="w-full flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8"
+      >
         <Outlet />
       </main>
       <Footer />
