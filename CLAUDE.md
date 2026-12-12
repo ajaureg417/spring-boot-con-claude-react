@@ -1,6 +1,6 @@
 # Proyecto React del curso (módulo 4)
 
-Frontend React + TypeScript del curso SpringClaudeCode. Consume la API del
+**Padrón**: frontend React + TypeScript del curso SpringClaudeCode. Consume la API del
 backend Spring Boot `../3-spring-api` (`http://localhost:8080`) a través del
 proxy de Vite.
 
@@ -40,13 +40,6 @@ referencias:
 - `references/patterns.md` antes de crear un recurso o tocar esquemas, servicios, hooks, stores, formularios o rutas.
 - `references/rules-of-react.md` antes de escribir o revisar un `useEffect`.
 
-Si el workspace todavía no tiene `package.json`, genera el proyecto con el
-script de la skill. No armes el `package.json` a mano:
-
-```bash
-bash .claude/skills/react-rules/scripts/create_project.sh .
-```
-
 ## Diseño visual: skill frontend-design
 
 Para el diseño visual de una pantalla nueva, o cuando se rediseñe una existente,
@@ -62,6 +55,24 @@ Las dos skills se reparten así:
 - **frontend-design** manda en el aspecto, siempre con Tailwind CSS. Respeta la
   estructura y las reglas de react-rules: no agregues archivos `.css` por
   componente ni librerías de UI sin pedirlo.
+
+## Piezas de interfaz
+
+Antes de crear un componente, usa el que ya existe (`src/components/`):
+
+| Necesidad | Pieza |
+|---|---|
+| Avisar del resultado de una acción | `useFlashStore`: `showFlash('success' \| 'error', texto)`. `FlashMessages` ya está en el `Layout` |
+| Confirmar (nunca `alert()` ni `confirm()`) | `ConfirmDialog`, montado solo cuando hay algo que confirmar: `{item && <ConfirmDialog … />}` |
+| Filtros de un listado | `FilterSidebar`: filtros en `filters`, tabla en `children` |
+| Listado | `DataTable` (una columna con `sortKey` se puede ordenar) y `Pagination` |
+| Cargando, vacío, error | `Skeleton`, `EmptyState`, `ErrorState` |
+| Campos y etiquetas | `FormField` con `Input` o `Select`; `Badge` para estados |
+| Errores del backend en un formulario | `applyServerErrors` de `lib/formErrors.ts` |
+
+- **Colores:** solo los de `@theme` en `src/index.css` (`ink`, `muted`, `petrol`, `danger`…). La paleta de Tailwind está desactivada: `bg-blue-500` no genera estilos.
+- **Botones que se bloquean con el foco puesto:** `aria-disabled` y no `disabled`, que haría perder el foco. El `onClick` debe comprobar la condición.
+- **Páginas:** `page.number` empieza en 0 en la API; `Pagination` y la URL empiezan en 1.
 
 ## Stack
 

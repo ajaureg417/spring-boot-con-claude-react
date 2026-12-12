@@ -4,7 +4,7 @@
 |---|---|
 | Fase | B |
 | Repo | `4-react` |
-| Estado | En curso |
+| Estado | Hecha |
 | Depende de | — |
 | La necesitan | Specs 03, 04, 05, 06 y 13 |
 | Constitución | [`../constitution.md`](../constitution.md) |

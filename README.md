@@ -1,13 +1,12 @@
-# Frontend React del curso Spring Boot con Claude Code
+# Padrón: frontend React del curso Spring Boot con Claude Code
 
 Frontend en React + TypeScript que consume la API REST del backend Spring Boot
 (carpeta hermana `../3-spring-api`). Esa API gestiona clientes, facturas y
 usuarios. Proyecto del curso de Spring Boot con Claude Code.
 
-> **Estado actual:** el repositorio contiene la configuración para Claude Code
-> (`CLAUDE.md`) y la skill `react-rules`, que genera el proyecto y define cómo
-> se escribe su código. La aplicación React todavía no está generada (ver
-> [Generar el proyecto](#generar-el-proyecto)).
+> **Estado actual:** está lista la base (proyecto, identidad visual, layout y piezas
+> de interfaz). Siguen el inicio de sesión y la administración de clientes, usuarios
+> y roles. El avance está en [`specs/README.md`](specs/README.md).
 
 ## Stack
 
@@ -16,7 +15,7 @@ usuarios. Proyecto del curso de Spring Boot con Claude Code.
 | Lenguaje | TypeScript (strict) |
 | UI | React ≥ 19.3.1 |
 | Build | Vite + `@vitejs/plugin-react` |
-| Estilos | Tailwind CSS 4 (`@tailwindcss/vite`) |
+| Estilos | Tailwind CSS 4 (`@tailwindcss/vite`), fuente Archivo (`@fontsource-variable/archivo`) |
 | Rutas | React Router (`createBrowserRouter`) |
 | Datos de la API | TanStack Query (+ devtools) |
 | Estado global | Zustand |
@@ -27,34 +26,25 @@ usuarios. Proyecto del curso de Spring Boot con Claude Code.
 ## Requisitos
 
 - Node.js ≥ 22.22 y npm (React Router 8 pide Node ≥ 22.22).
-- Bash para el script de generación (en Windows, Git Bash).
 - El backend `3-spring-api` corriendo en `http://localhost:8080`, con su base
   PostgreSQL (ver el README del backend).
 - Opcional: [Claude Code](https://claude.com/claude-code) para trabajar con las skills.
 
-## Generar el proyecto
+## Puesta en marcha
 
-El proyecto se genera con el script de la skill `react-rules`; no se arma el
-`package.json` a mano:
+1. Levanta el backend en `http://localhost:8080` (ver su README).
+2. Instala y arranca el frontend:
 
 ```bash
-bash .claude/skills/react-rules/scripts/create_project.sh .
+npm install
+npm run dev
 ```
 
-El script:
-
-1. Crea la plantilla oficial de Vite (`react-ts`) en una carpeta temporal.
-2. Le superpone la plantilla de la skill (`assets/template/`): layout, componentes base, `lib/http.ts`, React Query y el proxy de Vite.
-3. La copia aquí **sin sobrescribir** archivos existentes (`CLAUDE.md`, `README.md`, `.claude/`...).
-4. Instala todas las dependencias en su última versión y comprueba que React sea ≥ 19.3.1.
-5. Verifica con `npm run build` y `npm run lint`.
-
-Si ya existe un `package.json`, el script no hace nada.
+3. Abre `http://localhost:5173`.
 
 ## Comandos
 
 ```bash
-npm install      # instalar dependencias (después de clonar)
 npm run dev      # servidor de desarrollo en http://localhost:5173
 npm run build    # tsc -b (tipos) + build de Vite
 npm run lint     # oxlint: reglas de hooks y dependencias de effects
@@ -69,10 +59,10 @@ Un cambio se da por terminado solo si `npm run build` y `npm run lint` pasan sin
 src/
 ├── main.tsx              # StrictMode + QueryClientProvider + devtools
 ├── App.tsx               # router con Layout como ruta raíz
-├── index.css             # @import 'tailwindcss'
+├── index.css             # Tailwind e identidad visual: colores, fuente y animaciones en @theme
 ├── components/
-│   ├── layout/           # Layout, Header, Navbar, Footer (header / nav / main / footer)
-│   ├── ui/               # Button, Input, FormField...
+│   ├── layout/           # Layout, Header, Navbar, Footer, FilterSidebar
+│   ├── ui/               # piezas reutilizables (ver «Piezas de interfaz»)
 │   └── {recurso}/        # componentes de un recurso (CustomerForm, CustomerList...)
 ├── pages/                # una página por ruta; orquesta hooks y componentes
 ├── hooks/                # custom hooks de datos (React Query) y de UI
@@ -81,6 +71,22 @@ src/
 ├── services/             # funciones que llaman a la API
 └── lib/                  # http.ts, queryClient.ts, queryKeys.ts, utilidades puras
 ```
+
+## Piezas de interfaz
+
+No conocen clientes ni usuarios: reciben props y emiten callbacks.
+
+| Pieza | Para qué |
+|---|---|
+| `useFlashStore` + `FlashMessages` | Mensajes de éxito y error: arriba, 5 segundos, con X y pausa al pasar el cursor |
+| `ConfirmDialog` | Confirmar una acción, con estado en curso y error |
+| `FilterSidebar` | Filtros a la izquierda, colapsables; en móvil, panel sobre el contenido |
+| `DataTable`, `Pagination` | Listado con orden por columna y paginación |
+| `Skeleton`, `EmptyState`, `ErrorState` | Estados cargando, vacío y error |
+| `Button`, `Input`, `Select`, `FormField`, `Badge` | Formularios y etiquetas |
+
+La dirección visual y sus motivos están en
+[`specs/02-base-ui/plan.md`](specs/02-base-ui/plan.md#2-dirección-visual).
 
 ## Conexión con el backend
 
@@ -112,12 +118,19 @@ El contrato completo (DTOs, filtros, paginación, errores) está en el
 `README.md` y el `CLAUDE.md` del backend. El `CLAUDE.md` de este proyecto los
 importa para que Claude Code los tenga siempre en contexto.
 
+## Especificaciones (SDD)
+
+Cada función se especifica en [`specs/`](specs/README.md) antes de escribirse: qué se
+construye (`spec.md`), cómo (`plan.md`) y en qué tareas (`tasks.md`). Las tareas se
+ejecutan una a una pidiendo «siguiente tarea» a Claude Code.
+
 ## Trabajo con Claude Code
 
 | Archivo | Para qué |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Instrucciones del proyecto: stack, comandos, convenciones e import de la documentación del backend |
 | [`.claude/skills/react-rules/`](.claude/skills/react-rules/SKILL.md) | Skill del proyecto: genera el proyecto y aplica las [Reglas de React](https://react.dev/reference/rules) y los patrones de cada capa |
+| [`.claude/skills/sdd-next-task/`](.claude/skills/sdd-next-task/SKILL.md) | Skill que ejecuta la siguiente tarea de `specs/`, la verifica y se detiene |
 | [`references/rules-of-react.md`](.claude/skills/react-rules/references/rules-of-react.md) | Guía de las Reglas de React y de los antipatrones de `useEffect`, con ejemplos ❌/✅ |
 | [`references/patterns.md`](.claude/skills/react-rules/references/patterns.md) | Patrones verificados: esquema Zod, servicio, hooks de React Query, Zustand, formularios, páginas, rutas, CSRF |
 | `react-rules.skill` | La skill empaquetada, para instalarla en otros proyectos |
@@ -128,6 +141,10 @@ Para el diseño visual se usa además la skill global **frontend-design**
 ```bash
 npx skills add https://github.com/anthropics/skills --skill frontend-design -g -a claude-code --copy
 ```
+
+El proyecto se generó con el script de `react-rules`
+(`.claude/skills/react-rules/scripts/create_project.sh`). No hace falta volver a
+ejecutarlo: si ya existe un `package.json`, no hace nada.
 
 ### Reglas principales
 

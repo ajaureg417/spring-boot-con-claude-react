@@ -58,7 +58,7 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: se agregó `ErrorState`, porque un error se anuncia distinto y ofrece reintentar. «Anterior» y «Siguiente» usan `aria-disabled` para no perder el foco al llegar al límite.
   - Commit: "Agrega la tabla, la paginación y sus estados"
 
-- [ ] **B-07** Documentar la fase B
+- [x] **B-07** Documentar la fase B
   - Depende de: B-03, B-04, B-05, B-06
   - Cubre: RNF-02-03
   - Archivos: `README.md`, `CLAUDE.md`, `specs/02-base-ui/spec.md` (estado), `specs/README.md`
