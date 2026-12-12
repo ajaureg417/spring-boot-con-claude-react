@@ -22,12 +22,13 @@ Rutas relativas a `src/` salvo que se indique.
   - Nota: si `/refresh` falla por la red o con un 5xx, se muestra ese error y la sesión no se da por terminada. Probado también con dos pestañas contra el servidor simulado; con el backend real se repite en C-03.
   - Commit: "Renueva la sesión una sola vez entre peticiones y pestañas"
 
-- [ ] **C-03** Login y rutas protegidas
+- [x] **C-03** Login y rutas protegidas
   - Depende de: C-02
   - Cubre: RF-03-01, RF-03-02, RF-03-04, RNF-03-02
-  - Archivos: `pages/LoginPage.tsx`, `components/auth/RequireAuth.tsx`, `App.tsx`
+  - Archivos: `pages/LoginPage.tsx`, `components/auth/{RequireAuth,LoginForm}.tsx`, `lib/{loginRedirect,http}.ts`, `App.tsx`
   - Hecho cuando: se cumplen CA-03-1 y CA-03-2, incluidas las dos pestañas reales
-  - Verificación: `npm run build && npm run lint`; navegador con la sesión iniciada por el usuario, borrando solo la cookie `access_token`
+  - Verificación: `npm run build && npm run lint`; navegador con la sesión iniciada por el usuario, con el backend local arrancado con `APP_JWT_ACCESSTOKENEXPIRATION=1m` (la cookie es `HttpOnly` y no se puede borrar desde la página)
+  - Nota: todas las páginas salvo `/login` exigen sesión. El aviso de sesión vencida aparece si venció con la aplicación abierta; al abrirla de nuevo ya vencida se va al login sin aviso, porque no se puede distinguir de no haber entrado nunca.
   - Commit: "Agrega el login y las rutas protegidas"
 
 - [ ] **C-04** Usuario en el header, logout y permisos

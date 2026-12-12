@@ -55,6 +55,16 @@ function errorMessage(body: unknown, response: Response): string {
   return `Error ${response.status}: ${response.statusText || 'la petición falló'}`
 }
 
+// fetch solo falla si no hay respuesta, y su mensaje llega en inglés («Failed to fetch»).
+async function fetchOrExplain(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init)
+  } catch (error) {
+    if (init.signal?.aborted) throw error
+    throw new Error('No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.', { cause: error })
+  }
+}
+
 async function request(path: string, { method = 'GET', body, signal, keepalive }: RequestOptions = {}): Promise<unknown> {
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
@@ -63,7 +73,7 @@ async function request(path: string, { method = 'GET', body, signal, keepalive }
     if (csrfToken) headers[CSRF_HEADER] = csrfToken
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await fetchOrExplain(`${API_URL}${path}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),

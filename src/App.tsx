@@ -1,18 +1,27 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
+import { RequireAuth } from './components/auth/RequireAuth.tsx'
 import { Layout } from './components/layout/Layout.tsx'
 import { HomePage } from './pages/HomePage.tsx'
+import { LoginPage } from './pages/LoginPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 
 // El router se crea una sola vez, a nivel de módulo (nunca dentro de un componente).
 const router = createBrowserRouter([
+  { path: '/login', element: <LoginPage /> },
   {
-    path: '/',
-    element: <Layout />,
+    // Todo lo demás exige una sesión.
+    element: <RequireAuth />,
     children: [
-      { index: true, element: <HomePage /> },
-      // Agrega aquí las rutas nuevas, p. ej.:
-      // { path: 'products', element: <ProductsPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      {
+        path: '/',
+        element: <Layout />,
+        children: [
+          { index: true, element: <HomePage /> },
+          // Agrega aquí las rutas nuevas, p. ej.:
+          // { path: 'products', element: <ProductsPage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
     ],
   },
 ])
