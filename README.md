@@ -186,12 +186,11 @@ Los detalles y los riesgos conocidos están en
 demás a `index.html`, para que una dirección como `/customers/3` se pueda abrir directamente.
 Para el navegador todo tiene el mismo origen, así que las cookies funcionan sin CORS.
 
-1. **Migra la base del backend** con `specs/13-roles/migration.sql` de ese repositorio, antes de
-   desplegarlo: en producción no crea tablas y, sin ellas, no arranca.
-2. **Despliega el backend** (ver su README) y copia su URL.
-3. **Cambia la dirección** `https://reemplaza-con-tu-backend.invalid` de `vercel.json` por esa URL.
-   Es un marcador que no existe, a propósito. Comprueba que el servicio sea tuyo: por ahí pasan
-   las contraseñas.
+1. **Prepara la base y despliega el backend** (ver su README). En producción no crea tablas: si
+   la base ya existía, aplica antes sus migraciones.
+2. **Revisa la dirección del backend** en `vercel.json`. Si usas otro servicio, cámbiala, y
+   comprueba que sea tuyo: por ahí pasan las contraseñas.
+3. **Sube el cambio** a GitHub.
 4. **Importa el repositorio en Vercel.** Detecta Vite solo. No definas `VITE_API_URL`.
 
 En el plan gratis de Render el servicio se duerme: la primera petición puede tardar.

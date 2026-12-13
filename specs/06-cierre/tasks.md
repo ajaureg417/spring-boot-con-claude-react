@@ -21,14 +21,14 @@ Se ejecutan **una a una** con la skill `sdd-next-task`. Definición de "hecho" e
   - Commit: "Carga cada página solo cuando se necesita"
   - Nota: de un archivo de 557 kB a 193 kB de aplicación y 319 kB de React y el router, que van aparte para conservarse en caché. La primera descarga baja poco (de 171 a 160 kB comprimidos): casi todo son librerías.
 
-- [ ] **F-03** Configuración de Vercel
+- [x] **F-03** Configuración de Vercel
   - Depende de: F-02
   - Cubre: RF-06-02
   - Archivos: `vercel.json`
   - Hecho cuando: las dos reglas están en orden y con la URL confirmada por el usuario
   - Verificación: validar el archivo con su esquema; CA-06-3 se comprueba cuando el usuario despliegue, y hasta entonces se informa como no verificado
   - Commit: "Agrega la configuración de Vercel"
-  - Nota: sigue abierta. El archivo está listo y válido, pero con una dirección `.invalid` hasta que el usuario confirme la URL de su backend. `cartera-api.onrender.com`, la prevista en la spec 09, no respondió y no consta que sea de este proyecto.
+  - Nota: usa la URL del servicio de Render del usuario, `padron-api-ajaureg417`, y no la prevista al principio en la spec 09, que no era de este proyecto. CA-06-3 queda sin verificar hasta publicar en Vercel.
 
 - [x] **F-04** README final y cierre
   - Depende de: F-03

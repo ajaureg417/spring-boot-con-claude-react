@@ -4,7 +4,7 @@
 |---|---|
 | Fase | F |
 | Repo | `4-react` |
-| Estado | En curso |
+| Estado | Hecha (CA-06-3 se comprueba al publicar en Vercel) |
 | Depende de | Specs 02 a 05 y [13](../../../3-spring-api/specs/13-roles/spec.md) |
 | La necesitan | — |
 | Constitución | [`../constitution.md`](../constitution.md) |
@@ -54,4 +54,4 @@ Revisar la aplicación completa, reducir su carga inicial y dejarla lista para V
 
 ## Preguntas abiertas
 
-- URL del backend en Render, necesaria para F-03.
+Ninguna.
